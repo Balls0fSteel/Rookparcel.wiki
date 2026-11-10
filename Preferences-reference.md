@@ -4,7 +4,7 @@ This page lists every page of the Preferences window and what each setting on it
 
 ## Opening Preferences
 
-Open **Options > Preferences**, press <kbd>Ctrl</kbd>+<kbd>P</kbd>, or click **Preferences** on the toolbar. The pages are listed on the left; **Disk Cache** and **Disk I/O** sit under **Advanced**. **OK** saves and closes, **Apply** saves and keeps the window open, **Cancel** forgets the changes.
+Open **Options > Preferences**, press <kbd>Ctrl</kbd>+<kbd>P</kbd>, or click **Preferences** on the toolbar. The pages are listed on the left; **Disk Cache**, **Disk I/O**, **Trackers** and **Run Program** sit under **Advanced**. **OK** saves and closes, **Apply** saves and keeps the window open, **Cancel** forgets the changes.
 
 Help is built in:
 
@@ -243,6 +243,56 @@ More: [Disk and storage](Disk-and-storage).
 | **Slow uploads down (disk reads)** | The same for uploads while a drive answers reads slowly. |
 
 More: [Disk and storage](Disk-and-storage).
+
+## Trackers
+
+*New in 1.2.40.* Trackers that every torrent you add from now on gets besides its own. Both boxes are off at first.
+
+| Setting | What it does |
+|---|---|
+| **Add these trackers to new downloads:** | Adds the trackers in the box, one address per line (`http://`, `https://` or `udp://`); a blank line starts a new tier. They come after the torrent's own trackers. |
+| **Add the trackers of this list on the web (https):** | Reads a text file of tracker addresses from the `https://` address below, at the start and then once a day, and adds its trackers after the box's. |
+| **Update Now** | Reads the list from the address now. The line below the button says how many trackers the list has and when it was read, or why the last try failed. |
+
+Good to know:
+
+- **Private torrents never get these trackers**, and neither do torrents already in the list, torrents you create, or ones imported from another client. A magnet link gets them once its details have arrived and show that it is not private.
+- **The list on the web is only ever read as a list.** The address must start with `https://`. Only lines that are tracker addresses are used, at most 200 of them, and a file that is something else (an error page, a program) is ignored: the last good list stays in use. Nothing in the file is ever run.
+- **Whoever runs that address chooses its trackers**, and those trackers then see your address and your public downloads. Use a list you trust.
+- In the Web UI the page's settings change only with the current password, and the qBittorrent-compatible API cannot change them.
+- `rookparcel-nox` keeps these settings with the Web UI's, so it needs `--webui` to use them.
+
+## Run Program
+
+*New in 1.2.41.* Starts a program of yours when a torrent is added or finishes. Both boxes are off at first.
+
+| Setting | What it does |
+|---|---|
+| **Run this program when a torrent is added:** | Starts the program on the line below for each new torrent. Not for one that was already in the list, nor for the torrents loaded at the start. |
+| **Run this program when a torrent finishes downloading:** | Starts the program for each torrent that finishes. Not after a re-check or a restart, and not for a torrent whose data was complete when you added it. |
+
+Write the program's path first, in double quotes if it has spaces, then its arguments, for example `"C:\Tools\notify.exe" --name "%N" --path "%F"`. In the arguments these codes stand for the torrent's details:
+
+| Code | Stands for |
+|---|---|
+| `%N` | the torrent's name |
+| `%L` | its label |
+| `%F` | where its data is: the file, or the folder of a torrent with several files |
+| `%D` | the folder it was saved in |
+| `%Z` | its size in bytes |
+| `%T` | its current tracker |
+| `%I`, `%J` | its info hash, v1 and v2 (`-` when it has none) |
+| `%K` | its id: the v1 hash, or the shortened v2 hash |
+| `%%` | a percent sign |
+
+Good to know:
+
+- **The program is started directly, without a command shell.** Pipes, `>` and `&&` do nothing; to use them, run a script and put them in the script. To run a script, name its interpreter first where the system needs one (`powershell -File ...`, `/bin/sh /path/script.sh`).
+- **A torrent's name can never become a command.** Each code is put inside its own argument, quotes or not, and the program's own path takes no code. A name can still begin with a dash, which some programs read as an option: write `--name=%N` or put `--` before it where that matters.
+- The program gets no window and no input, at most four run at once, and each start and end is written to the Logger.
+- The program runs on the computer that has the torrents: in a window connected to a remote `rookparcel-nox`, this page's lines do nothing; set them on the server.
+- **Who can change the lines.** Whoever can change them can run programs under your account, so: the desktop programs on their own computer; the Web UI only from a browser on the same computer, with the current password; never the qBittorrent-compatible API, and never a remote connection. A server you can only reach from elsewhere (Docker, for one) needs `--webui-remote-run-program` on its command line: see [Running rookparcel-nox](Running-rookparcel-nox). Think before you give it: with it, the Web UI's password is all that stands between a visitor and running programs on the server.
+- **Behind a reverse proxy.** If the Web UI is reached through a proxy or tunnel on the server itself (nginx, HAProxy, stunnel, an SSH tunnel), the server sees every visitor as a browser on the same computer unless the proxy says otherwise. Make the proxy add the visitor's address (`X-Forwarded-For`; for nginx: `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`). Without that header, anyone who reaches the proxy and knows the password can change these lines, exactly as with `--webui-remote-run-program`.
 
 ## Differences in the GTK version
 
