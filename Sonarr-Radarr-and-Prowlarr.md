@@ -59,13 +59,13 @@ Several names are separated with `;`; `*` matches anything. Prefer naming the ho
 
 To run nox itself in a container beside the apps, see [Docker](Docker): its image, a Compose file with the shared media folder, and the user IDs.
 
-## Categories and labels
+## Categories, labels and tags
 
 A qBittorrent category is a **label** in Rookparcel. The torrents an app adds get its category as their label, so you see them under that label in the categories list ([Managing torrents](Managing-torrents)). Changing a torrent's label in Rookparcel changes its category for the app too; an app only tracks torrents in its own category.
 
 When the app gives no download folder of its own, a torrent goes to its category's save folder if the category has one, and otherwise to Rookparcel's default download folder.
 
-Rookparcel has no tags. Sonarr's series tags are accepted and dropped without an error.
+A qBittorrent tag is a **tag** in Rookparcel (*new in 1.2.63*; before, tags were accepted and dropped). A torrent can have any number of them besides its label; they show under **Tags** in the categories list and in the **Tags** column ([Managing torrents](Managing-torrents#tags)). With Sonarr's **Add Series Tags** on, a grab gets the series' tags. Radarr sends no tags. A name with a comma or a control character is skipped without an error, and names are case-sensitive, as in qBittorrent.
 
 ## Download folders and paths
 
@@ -76,6 +76,12 @@ The app imports finished files by reading them from the path Rookparcel reports.
 - **Different computers** (for example Rookparcel on Windows saving to a share on the server where Sonarr runs): add a **Remote Path Mapping** in Sonarr and Radarr from Rookparcel's path to the app's path, such as `\\server\media\downloads\` to `/srv/media/downloads/`. This was the checked setup with the Windows program.
 
 With nox, `--webui-save-root DIR` limits the folders the Web UI, and so the apps, may save into ([Running rookparcel-nox](Running-rookparcel-nox#web-ui)). Include the folders the apps use.
+
+## Leaving out unwanted files
+
+*New in 1.2.63.* **Do not download files named:** in Rookparcel's **Preferences > UI Settings** applies to the apps' grabs too. With it on, files whose names match the patterns, such as `*.lnk; Thumbs.db; *sample*`, are set to not download when the app adds the torrent; for a magnet link, once its file list has arrived. A torrent whose every file matches is downloaded whole. See [Adding torrents](Adding-torrents#files-left-out-by-name).
+
+Apps that set qBittorrent's "Excluded file names" through its API reach the same setting: `excluded_file_names_enabled` and `excluded_file_names` (one pattern per line).
 
 ## Seeding limits and Remove Completed
 
@@ -98,8 +104,9 @@ Prowlarr only adds torrents; it does not track or import them. Add Rookparcel in
 ## Known limits
 
 - Rookparcel reports itself as qBittorrent's API version 2.11.2.
-- Ignored when an app sends them: "first and last piece first", the content layout choice, and Sonarr's inactive seeding time limit.
+- Ignored when an app sends them: the content layout choice and Sonarr's inactive seeding time limit. "First and last piece first" is honoured since 1.2.63; before that it was ignored.
 - Adding a torrent that is already in the list is answered as a success; the app then tracks the existing one.
+- The API shows the IP filter's `ip_filter_enabled` and `ip_filter_path` but does not change them, and it has no setting for the block list's web address. Set those in Rookparcel's own Preferences.
 
 ## If something goes wrong
 

@@ -8,13 +8,14 @@ For each torrent, Rookparcel takes:
 
 - the data, which stays where it is: nothing is copied or moved;
 - the statistics, the file priorities (skipped files stay skipped) and the trackers;
-- the label: qBittorrent's category, or its first tag when there is no category; µTorrent's label;
+- the label: qBittorrent's category, or µTorrent's label;
+- qBittorrent's tags, as tags (*new in 1.2.63*; before, the first tag became the label of a torrent without a category). A tag name with a comma or a control character is left out;
 - a stopped or paused state;
 - from qBittorrent, the torrent's own share limits (ratio and seeding time), which become its own [seeding goal](Torrent-details-and-files#torrent-properties).
 
 Rookparcel does not trust the other program's record of which pieces are complete: it checks the files before it relies on them. Large torrents therefore show **Checking** for a while after the import.
 
-The other program's files are only read, never changed. Torrents already in Rookparcel's list are left out, so you can run the import again safely.
+The other program's files are only read, never changed. Partial data files that µTorrent left as `.!ut` or qBittorrent as `.!qB` are picked up, and renamed when the torrent runs: see [Incomplete files and .!ut](Disk-and-storage#incomplete-files-and-ut) (*new in 1.2.63*). Torrents already in Rookparcel's list are left out, so you can run the import again safely.
 
 ## Before you start
 
@@ -30,7 +31,7 @@ After the import, do not run both programs on the same torrents: they would both
 3. Rookparcel asks: "Import 47 torrents from qBittorrent? Their data stays where it is and qBittorrent's files are not changed. Torrents already in the list are left out." The question lists the folders the data is in. Check them, then click **Yes**.
 4. A message says how many were added, for example "Added 45 torrents from qBittorrent. 2 were left out; the Logger tab lists why."
 
-The torrents appear in the list and start checking. Their labels show under **Labels** in the category list.
+The torrents appear in the list and start checking. Their labels show under **Labels** in the category list, and qBittorrent's tags under **Tags**.
 
 ## Where Rookparcel looks
 

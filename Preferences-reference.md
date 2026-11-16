@@ -4,7 +4,7 @@ This page lists every page of the Preferences window and what each setting on it
 
 ## Opening Preferences
 
-Open **Options > Preferences**, press <kbd>Ctrl</kbd>+<kbd>P</kbd>, or click **Preferences** on the toolbar. The pages are listed on the left; **Disk Cache**, **Disk I/O**, **Trackers** and **Run Program** sit under **Advanced**. **OK** saves and closes, **Apply** saves and keeps the window open, **Cancel** forgets the changes.
+Open **Options > Preferences**, press <kbd>Ctrl</kbd>+<kbd>P</kbd>, or click **Preferences** on the toolbar. The pages are listed on the left; **Disk Cache**, **Disk I/O**, **Trackers**, **Run Program** and **UI Lock** sit under **Advanced**. **OK** saves and closes, **Apply** saves and keeps the window open, **Cancel** forgets the changes.
 
 Help is built in:
 
@@ -30,10 +30,13 @@ The texts below are short versions of that built-in help. Rates on the pages are
 | **Default apps...** (Windows only) | Opens Windows Settings at Default apps. A program chosen there wins over the boxes above, and only you can change that choice. |
 | **Check for updates automatically** (Privacy) | About ten seconds after start and then every 12 hours, asks the project website whether a newer release is out. Nothing is downloaded or installed without asking. **Help > Check for Updates** works either way. |
 | **Update to beta versions** (Privacy) | Also offers pre-release (beta) versions when checking for updates. |
+| **Append .!ut to incomplete files** (When Downloading) | A file still downloading is stored with `.!ut` after its name (`film.mkv.!ut`) and gets its normal name as soon as all of it has downloaded and passed its check. Turning it on or off renames the files of running torrents at once, those of stopped torrents when they start. Off by default. |
 
 On Windows the integration boxes are under **Windows Integration**; in the GTK version the group is called **Desktop Integration**.
 
-More: [Tray, notifications and startup](Tray-notifications-and-startup), [Adding torrents](Adding-torrents), [Updating Rookparcel](Updating-Rookparcel), [Profiles](Profiles).
+*Append .!ut to incomplete files is new in 1.2.63.* Files left as `.!ut` by µTorrent or as `.!qB` by qBittorrent are picked up whether the box is ticked or not. A file another program holds open keeps its name until it can be renamed. A file whose name with `.!ut` is another file of the same torrent keeps its plain name, and Remove And > Delete Data deletes a `.!ut` or `.!qB` file only when it holds this torrent's data.
+
+More: [Tray, notifications and startup](Tray-notifications-and-startup), [Adding torrents](Adding-torrents), [Updating Rookparcel](Updating-Rookparcel), [Profiles](Profiles), [Disk and storage](Disk-and-storage#incomplete-files-and-ut).
 
 ## UI Settings
 
@@ -51,6 +54,9 @@ More: [Tray, notifications and startup](Tray-notifications-and-startup), [Adding
 | **Don't start the download automatically** (When Adding Torrents) | New torrents are added stopped and outside the queue, so nothing is downloaded until you start them. |
 | **Activate the program window** | Brings the main window to the front when another program, such as a browser, hands Rookparcel a torrent. Off, only the Add New Torrent window comes up. |
 | **Show a window that displays the files inside the torrent** | Opens the Add New Torrent window for each torrent you add, to choose the folder and the files first; for a magnet link, once its file list has arrived. Off, torrents are added at once with the defaults. |
+| **Do not download files named:** (When Adding Torrents) | Files whose names match one of the patterns in the box below start unticked, so they are not downloaded, in torrents you add from now on. Separate the patterns with semicolons; `*` stands for any characters and `?` for one, and case does not matter, as in `*.lnk; Thumbs.db; *sample*`. Only a file's own name counts, not its folders. Off by default. |
+
+*Do not download files named is new in 1.2.63.* You can still tick such a file in the Add New Torrent window, or later on the Files tab. A torrent whose every file matches is left alone. The list also applies to torrents added without the Add New Torrent window, such as from the watched folder, RSS or Sonarr and Radarr, but not to torrents already in the list. See [Adding torrents](Adding-torrents#files-left-out-by-name).
 
 More: [Tray, notifications and startup](Tray-notifications-and-startup), [Adding torrents](Adding-torrents), [Managing torrents](Managing-torrents), [The main window](The-main-window).
 
@@ -124,10 +130,14 @@ More: [Speed limits and scheduler](Speed-limits-and-scheduler), [Keep ping low](
 | **Enable uTP (UDP transport with bandwidth management)** | Connects to and accepts peers over uTP as well as TCP. uTP slows down when the network is busy. |
 | **Outgoing:** (Protocol Encryption) | **Disabled**: never encrypt. **Enabled**: plain and encrypted attempts alternate per peer, keeping what worked. **Forced**: encrypted only, losing peers that cannot encrypt. |
 | **Allow incoming legacy connections** | Accepts incoming connections that are not encrypted. Off, only encrypted ones are accepted. |
-| **Enable IP filter** | Blocks peers whose addresses are in the block list, in eMule `ipfilter.dat` or PeerGuardian P2P format. An empty path means `ipfilter.dat` in the settings folder. |
+| **Enable IP filter** | Blocks peers whose addresses are in the block list, in eMule `ipfilter.dat` or PeerGuardian P2P format, or CIDR lines such as `10.0.0.0/8`. An empty path means `ipfilter.dat` in the settings folder. |
 | **Reload** | Loads the block list now and shows how many rules it holds. The IP filter must be enabled. |
+| **Get the block list from this address (https):** | Takes the block list from the `https://` address below instead of the file above, through the proxy when one is set. The copy downloaded last from that address is used at once at start, and the list is downloaded again once a day. While it is ticked, the file and **Reload** are greyed. |
+| **Update Now** | Downloads the block list from the address now. The line below shows how many rules it holds and when it was downloaded, or why the last download failed. |
 
-More: [Connection, ports and firewall](Connection-ports-and-firewall).
+*The block list from an address is new in 1.2.63.* The list can be in `ipfilter.dat`, PeerGuardian P2P or CIDR (`10.0.0.0/8`) form, plain or gzip-compressed; zip archives are not supported. When a download fails or is not such a list, the rules in use stay. A new address keeps the old address's copy until a list from the new one has been downloaded, so a failed first download loses nothing; in the Windows program, **Update Now** with an address not applied yet only tries it until **OK** or **Apply**.
+
+More: [Connection, ports and firewall](Connection-ports-and-firewall#ip-filter).
 
 ## Queueing
 
@@ -294,6 +304,19 @@ Good to know:
 - **Who can change the lines.** Whoever can change them can run programs under your account, so: the desktop programs on their own computer; the Web UI only from a browser on the same computer, with the current password; never the qBittorrent-compatible API, and never a remote connection. A server you can only reach from elsewhere (Docker, for one) needs `--webui-remote-run-program` on its command line: see [Running rookparcel-nox](Running-rookparcel-nox). Think before you give it: with it, the Web UI's password is all that stands between a visitor and running programs on the server.
 - **Behind a reverse proxy.** If the Web UI is reached through a proxy or tunnel on the server itself (nginx, HAProxy, stunnel, an SSH tunnel), the server sees every visitor as a browser on the same computer unless the proxy says otherwise. Make the proxy add the visitor's address (`X-Forwarded-For`; for nginx: `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`). Without that header, anyone who reaches the proxy and knows the password can change these lines, exactly as with `--webui-remote-run-program`.
 
+## UI Lock
+
+The PIN that locks Rookparcel's windows, and the switch that turns the lock off. Unlike the rest of Preferences, everything on this page takes effect at once: **OK**, **Apply** and **Cancel** do not change it. *New in 1.2.63; before, the PIN was set in **Options > Lock PIN**.*
+
+| Setting | What it does |
+|---|---|
+| **Allow locking Rookparcel with a PIN** | On by default. Off, there is no **File > Lock Rookparcel**, no <kbd>Ctrl</kbd>+<kbd>L</kbd> and no **Lock** in the tray menu. Turning it off asks for the PIN, if one is set, and removes it. |
+| **Set PIN...** | Asks for a new PIN of 4 to 6 digits, twice. Only while no PIN is set. |
+| **Change PIN...** | Asks for the current PIN, then a new one twice. |
+| **Remove PIN...** | Asks for the current PIN, then removes it. **Lock Rookparcel** then asks for a new PIN before it locks. |
+
+The line under the buttons says whether a PIN is set. More: [Locking Rookparcel](Locking-Rookparcel).
+
 ## Differences in the GTK version
 
 The GTK version (Linux, BSD) has the same pages and settings, with these differences:
@@ -318,7 +341,8 @@ The macOS app opens Preferences from **Rookparcel > Preferences** (<kbd>⌘</kbd
 The Web UI (of `rookparcel-nox`, or the one the Windows window serves) has a **Preferences** window with the same pages. Changed values on its Advanced page are shown in bold instead of with a `*`. Other differences:
 
 - **General**: the association and autostart boxes are greyed with the note "File associations and autostart belong to the desktop client." `rookparcel-nox` has its own **Privacy** group for its update check; the Web UI a Windows window serves does not.
-- **UI Settings** has only **Confirm when deleting torrents**, **Don't start the download automatically** and **Show a window that displays the files inside the torrent**.
+- **UI Settings** has only **Confirm when deleting torrents**, the two theme settings, **Don't start the download automatically**, **Show a window that displays the files inside the torrent** and **Do not download files named:**.
+- **BitTorrent**: changing the IP filter's address, or the box above it, needs the current password, typed in **Current password:** on the Web UI page. The Web UI the Windows window serves has no address, **Update Now** or status line: the window's own Preferences hold them.
 - **Bandwidth** in `rookparcel-nox` has **Alternative Rate Limits**: **Alternative upload rate**, **Alternative download rate** and **Use the alternative rate limits now**, which apps that toggle qBittorrent's speed limits mode also switch.
 - **Queueing** has **Limit the upload rate instead of stopping the torrent** as a box with the rate beside it.
 - **Web UI** adds **Current password:** (needed to change the login and the security settings), **Bypass authentication for clients on localhost**, **Listening address:** (shown for reference), **Enable Host header validation**, **Enable Cross-Site Request Forgery (CSRF) protection**, and a **Security** group with **Ban client after consecutive failures:**, **Ban for (seconds):** and **Session timeout (seconds):**.

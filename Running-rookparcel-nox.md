@@ -77,7 +77,7 @@ To stop it, type `q` and press <kbd>Enter</kbd>, or press <kbd>Ctrl</kbd>+<kbd>C
 | `--port N` | The listening port for peers. Default 6881. |
 | `--listen LIST` | Listening interfaces instead of `--port`: `IP:PORT`, `[IPv6]:PORT` or `DEVICE:PORT`, separated by commas. |
 | `--dl-limit KIB`, `--ul-limit KIB` | Download and upload limits in KiB/s; 0 is unlimited. |
-| `--ip-filter FILE` | Blocks the address ranges in FILE (`ipfilter.dat` or P2P format). |
+| `--ip-filter FILE` | Blocks the address ranges in FILE (`ipfilter.dat`, P2P or CIDR format; CIDR is new in 1.2.63). |
 | `--proxy TYPE://[USER:PASS@]HOST:PORT` | Connects through a proxy; TYPE is `socks4`, `socks5` or `http`. Nothing incoming is accepted while peers go through it. |
 | `--no-proxy-peers` | Connect to peers and web seeds directly; only trackers use the proxy. |
 | `--no-proxy-trackers` | Contact trackers directly. |
@@ -106,7 +106,7 @@ A password on the command line is visible to other local users in the process li
 
 | Option | Meaning |
 |---|---|
-| `--import qbittorrent` or `utorrent` | `run` only: adds the torrents of qBittorrent or µTorrent at the start, with their data where it is (checked first), statistics, priorities, trackers and labels. The other client must not be running; its files are only read. See [Importing from uTorrent and qBittorrent](Importing-from-uTorrent-and-qBittorrent). |
+| `--import qbittorrent` or `utorrent` | `run` only: adds the torrents of qBittorrent or µTorrent at the start, with their data where it is (checked first), statistics, priorities, trackers, labels and qBittorrent's tags. The other client must not be running; its files are only read. See [Importing from uTorrent and qBittorrent](Importing-from-uTorrent-and-qBittorrent). |
 | `--import-dir DIR` | The other client's folder when it is not in the usual place. |
 | `--verbose` (`-v`) | Prints tracker and peer events. |
 | `--no-update-check` | `run` only: does not ask the project website for newer releases. |
@@ -307,7 +307,7 @@ On other Unix systems:
 |---|---|
 | `q` and <kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd>, `SIGTERM` | A clean stop: torrent state saved, the router's port mappings removed. |
 | A second <kbd>Ctrl</kbd>+<kbd>C</kbd> or `SIGTERM` during that stop | Quits at once, without saving. |
-| `SIGHUP` (Windows service: `sc control RookparcelNox paramchange`) | Reloads the IP filter's list and reopens the `--log` file. `webui.json` is not re-read. |
+| `SIGHUP` (Windows service: `sc control RookparcelNox paramchange`) | Reloads the IP filter's list and reopens the `--log` file. `webui.json` is not re-read. When the list comes from an address, the copy downloaded last is reloaded; nothing is downloaded. |
 | Windows: closing the console window, logging off, shutting down | A clean stop. |
 
 ## See also
