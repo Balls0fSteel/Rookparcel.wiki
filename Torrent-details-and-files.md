@@ -64,7 +64,7 @@ The peers you are connected to. A web seed shows its address in the **IP** colum
 
 | Column | Meaning |
 |---|---|
-| **IP** | the peer's address |
+| **IP** | the peer's address, followed by [uTP] when the connection uses uTP *(new in 1.2.97)* |
 | **Client** | the peer's BitTorrent program |
 | **Flags** | see below |
 | **%** | how much of the torrent the peer has |
@@ -112,6 +112,8 @@ The torrent's files in their folders, as the [Add New Torrent window](Adding-tor
 | **Priority** | **High**, **Normal**, **Low** or **Don't Download**; **Mixed** for a folder whose files differ |
 
 A folder row adds up its files' **Size** and **Done**; it has no piece columns.
+
+Drag a column header sideways to move its column, in the windows and the Web UI. Rookparcel remembers the order (the Web UI in each browser), the **Pieces** column too while piece bars are on. *New in 1.2.98.*
 
 ### Sorting the file list
 

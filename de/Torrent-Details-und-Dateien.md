@@ -66,7 +66,7 @@ Die Peers, mit denen Sie verbunden sind. Ein Webseed zeigt seine Adresse in der 
 
 | Spalte | Bedeutung |
 |---|---|
-| **IP** | die Adresse des Peers |
+| **IP** | die Adresse des Peers, gefolgt von [uTP], wenn die Verbindung uTP nutzt *(neu in 1.2.97)* |
 | **Client** | das BitTorrent-Programm des Peers |
 | **Flags** | siehe unten |
 | **%** | wie viel vom Torrent der Peer hat |
@@ -114,6 +114,8 @@ Die Dateien des Torrents in ihren Ordnern, so wie das [Fenster „Torrent hinzuf
 | **Priorität** | **Hoch**, **Normal**, **Niedrig** oder **Nicht herunterladen**; **Gemischt** bei einem Ordner, dessen Dateien sich unterscheiden |
 
 Eine Ordnerzeile addiert **Größe** und **Fertig** ihrer Dateien; sie hat keine Teile-Spalten.
+
+Ziehen Sie eine Spaltenüberschrift zur Seite, um die Spalte zu verschieben, in den Fenstern und in der Web-Oberfläche. Rookparcel merkt sich die Reihenfolge (die Web-Oberfläche in jedem Browser), auch die der Spalte **Stücke**, solange die Stückbalken angezeigt werden. *Neu in 1.2.98.*
 
 ### Dateiliste sortieren
 

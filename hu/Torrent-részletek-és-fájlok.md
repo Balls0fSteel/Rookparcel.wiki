@@ -66,7 +66,7 @@ A peerek, amelyekhez csatlakozik. A webes seed a címét az **IP** oszlopban mut
 
 | Oszlop | Jelentése |
 |---|---|
-| **IP** | a peer címe |
+| **IP** | a peer címe, utána [uTP], ha a kapcsolat uTP-t használ *(új az 1.2.97-ben)* |
 | **Kliens** | a peer BitTorrent-programja |
 | **Jelzők** | lásd lent |
 | **%** | a torrent mekkora részével rendelkezik a peer |
@@ -114,6 +114,8 @@ A torrent fájljai a mappáikban, ahogy az [Új torrent hozzáadása ablak](Torr
 | **Prioritás** | **Magas**, **Normál**, **Alacsony** vagy **Ne töltse le**; **Vegyes** az olyan mappánál, amelynek fájljai eltérnek |
 
 A mappasor összeadja a fájljainak **Méret** és **Kész** értékét; részoszlopai nincsenek.
+
+Egy oszlop fejlécét oldalra húzva az oszlop áthelyezhető, az ablakokban és a webes felületen is. A Rookparcel megjegyzi a sorrendet (a webes felület böngészőnként), a **Darabok** oszlopét is, amíg a darabsávok látszanak. *Új az 1.2.98-ban.*
 
 ### A fájllista rendezése
 

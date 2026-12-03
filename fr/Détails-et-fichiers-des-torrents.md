@@ -66,7 +66,7 @@ Les pairs auxquels vous êtes connecté. Une source web affiche son adresse dans
 
 | Colonne | Signification |
 |---|---|
-| **IP** | l'adresse du pair |
+| **IP** | l'adresse du pair, suivie de [uTP] quand la connexion utilise uTP *(nouveau dans la 1.2.97)* |
 | **Client** | le programme BitTorrent du pair |
 | **Drapeaux** | voir ci-dessous |
 | **%** | la part du torrent que le pair possède |
@@ -114,6 +114,8 @@ Les fichiers du torrent dans leurs dossiers, comme les montre la [fenêtre Ajout
 | **Priorité** | **Haute**, **Normale**, **Basse** ou **Ne pas télécharger** ; **Mixte** pour un dossier dont les fichiers diffèrent |
 
 Une ligne de dossier additionne la **Taille** et le **Fait** de ses fichiers ; elle n'a pas de colonnes de pièces.
+
+Faites glisser un en-tête de colonne sur le côté pour déplacer sa colonne, dans les fenêtres et dans l'interface Web. Rookparcel retient l'ordre (l'interface Web dans chaque navigateur), y compris celui de la colonne **Pièces** quand les barres de pièces sont affichées. *Nouveau dans la 1.2.98.*
 
 ### Trier la liste des fichiers
 

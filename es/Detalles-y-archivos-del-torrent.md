@@ -66,7 +66,7 @@ Los pares a los que está conectado. Una semilla web muestra su dirección en la
 
 | Columna | Significado |
 |---|---|
-| **IP** | la dirección del par |
+| **IP** | la dirección del par, seguida de [uTP] cuando la conexión usa uTP *(nuevo en 1.2.97)* |
 | **Cliente** | el programa BitTorrent del par |
 | **Indicadores** | véase más abajo |
 | **%** | qué parte del torrent tiene el par |
@@ -114,6 +114,8 @@ Los archivos del torrent en sus carpetas, tal como los muestra la [ventana Añad
 | **Prioridad** | **Alta**, **Normal**, **Baja** o **No descargar**; **Mixta** para una carpeta cuyos archivos difieren |
 
 Una fila de carpeta suma el **Tamaño** y lo **Hecho** de sus archivos; no tiene columnas de piezas.
+
+Arrastre el encabezado de una columna hacia un lado para moverla, en las ventanas y en la interfaz web. Rookparcel recuerda el orden (la interfaz web en cada navegador), también el de la columna **Piezas** mientras se muestran las barras de piezas. *Nuevo en 1.2.98.*
 
 ### Ordenar la lista de archivos
 
