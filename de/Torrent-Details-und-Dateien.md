@@ -54,6 +54,8 @@ Die Tracker des Torrents, je eine Zeile.
 | **Aktualisierung in** | Zeit bis zur nächsten Ankündigung |
 | **Seeds**, **Peers**, **Heruntergeladen** | die Zahlen des Schwarms, wie der Tracker sie meldet |
 
+Über den Trackern zeigen drei weitere Zeilen, wie bei µTorrent, die anderen Wege des Torrents zu Peers: **[DHT]**, **[Lokale Peer-Erkennung]** und **[Peer-Austausch]**. Ihr **Status** ist **Warte auf Ankündigung...**, bis das DHT oder die lokale Erkennung den Torrent seit seinem Start angekündigt hat, danach **Funktioniert**; **Funktioniert nicht**, wenn die lokale Erkennung kein Netzwerk für die Ankündigung hat; **Deaktiviert**, wenn sie in den Einstellungen oder für diesen Torrent ausgeschaltet ist; **Für private Torrents deaktiviert** bei einem privaten Torrent, der nur seine Tracker nutzt; leer, solange der Torrent angehalten ist. **Seeds** und **Peers** zählen die Peers, die jeder Weg gefunden hat und die Rookparcel noch kennt, die bekannten Seeds unter **Seeds**. Diese Zeilen bleiben bei jeder Sortierung oben. *Neu in 1.2.151.*
+
 Um die Tracker sofort zu kontaktieren, verwenden Sie **Tracker aktualisieren** im Kontextmenü. Um Tracker hinzuzufügen, zu entfernen oder umzusortieren, verwenden Sie die [Eigenschaften](#torrent-eigenschaften).
 
 Klicken Sie auf eine Spaltenüberschrift, um die Tracker danach zu sortieren, wie in der [Dateiliste](#dateiliste-sortieren): **Seeds**, **Peers** und **Heruntergeladen** beginnen mit dem größten Wert, die anderen Spalten mit dem kleinsten; ein zweiter Klick kehrt die Reihenfolge um, ein dritter geht zur eigenen Reihenfolge des Torrents zurück (seine Stufen). Ein Tracker, der keine Zahl gemeldet hat, bleibt in beiden Fällen unten. Rookparcel merkt sich die Sortierung. *Neu in 1.2.69.*
@@ -67,14 +69,20 @@ Die Peers, mit denen Sie verbunden sind. Ein Webseed zeigt seine Adresse in der 
 | Spalte | Bedeutung |
 |---|---|
 | **IP** | die Adresse des Peers, gefolgt von [uTP], wenn die Verbindung uTP nutzt *(neu in 1.2.97)* |
+| **Port** | der Port des Peers *(neu in 1.2.148)* |
 | **Client** | das BitTorrent-Programm des Peers |
 | **Flags** | siehe unten |
 | **%** | wie viel vom Torrent der Peer hat |
 | **Download**, **Upload** | Geschwindigkeit von und zu diesem Peer |
 | **Anfr.** | wartende Anfragen, von uns und an uns |
 | **Heruntergeladen**, **Hochgeladen** | Summen mit diesem Peer |
+| **Peer-Download** | wie schnell der Peer selbst herunterlädt, von wem auch immer, geschätzt aus den Teilen, die er uns in der letzten Minute als erhalten meldet; leer bei einem Seed und solange er erst wenige Teile gemeldet hat *(neu in 1.2.150)* |
 
-Klicken Sie auf eine Spaltenüberschrift, um die Peers danach zu sortieren: **%**, die Geschwindigkeiten, **Anfr.** und die Summen beginnen mit dem größten Wert, **IP**, **Client** und **Flags** mit dem kleinsten (Adressen nach Zahlenwert); ein zweiter Klick kehrt die Reihenfolge um, ein dritter geht zur Reihenfolge zurück, in der die Peers eingetroffen sind. Die Liste behält ihre Sortierung, während Peers kommen und gehen und sich ihre Zahlen ändern, und die ausgewählten Peers bleiben ausgewählt. Rookparcel merkt sich die Sortierung. *Neu in 1.2.69.*
+**Spalte „Port“ anzeigen** im Kontextmenü der Registerkarte und unter **Ansicht ▾** schaltet die Spalte **Port** aus: Der Port steht dann wie vor 1.2.148 hinter der Adresse in der Spalte **IP** (`1.2.3.4:6881`). Rookparcel merkt sich die Wahl (die Web-Oberfläche in jedem Browser). *Neu in 1.2.148.*
+
+**Download-Geschwindigkeit des Peers anzeigen** gleich daneben schaltet die Spalte **Peer-Download** aus und ein. Auch diese Wahl merkt sich Rookparcel. *Neu in 1.2.150.*
+
+Klicken Sie auf eine Spaltenüberschrift, um die Peers danach zu sortieren: **%**, die Geschwindigkeiten, **Anfr.** und die Summen beginnen mit dem größten Wert, **IP**, **Port**, **Client** und **Flags** mit dem kleinsten (Adressen nach Zahlenwert); ein zweiter Klick kehrt die Reihenfolge um, ein dritter geht zur Reihenfolge zurück, in der die Peers eingetroffen sind. Die Liste behält ihre Sortierung, während Peers kommen und gehen und sich ihre Zahlen ändern, und die ausgewählten Peers bleiben ausgewählt. Rookparcel merkt sich die Sortierung. *Neu in 1.2.69.*
 
 Die **Flags** sind die Buchstaben von µTorrent:
 
@@ -117,7 +125,7 @@ Eine Ordnerzeile addiert **Größe** und **Fertig** ihrer Dateien; sie hat keine
 
 Ziehen Sie eine Spaltenüberschrift zur Seite, um die Spalte zu verschieben, in den Fenstern und in der Web-Oberfläche. Rookparcel merkt sich die Reihenfolge (die Web-Oberfläche in jedem Browser), auch die der Spalte **Stücke**, solange die Stückbalken angezeigt werden. *Neu in 1.2.98.*
 
-**Ansicht ▾** links in der Leiste über der Registerkarte „Dateien“ enthält deren Anzeigeoptionen: **Baumansicht** und **Stückbalken anzeigen**. Über der Registerkarte „Peers“ enthält es **Länder ermitteln**. Die Kontextmenüs behalten sie ebenfalls. *Neu in 1.2.103 im Windows-Fenster, im GTK-Fenster, in der macOS-App und in der Web-Oberfläche in 1.2.105; es ersetzt die Schaltfläche „Baumansicht“ neben dem Filterfeld.*
+**Ansicht ▾** links in der Leiste über der Registerkarte „Dateien“ enthält deren Anzeigeoptionen: **Baumansicht** und **Stückbalken anzeigen**. Über der Registerkarte „Peers“ enthält es **Länder ermitteln**, **Spalte „Port“ anzeigen** und **Download-Geschwindigkeit des Peers anzeigen**. Die Kontextmenüs behalten sie ebenfalls. *Neu in 1.2.103 im Windows-Fenster, im GTK-Fenster, in der macOS-App und in der Web-Oberfläche in 1.2.105; es ersetzt die Schaltfläche „Baumansicht“ neben dem Filterfeld.*
 
 ### Dateiliste sortieren
 

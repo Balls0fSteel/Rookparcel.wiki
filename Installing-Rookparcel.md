@@ -4,7 +4,7 @@ This page lists the downloads for each platform, how to install and start each o
 
 ## Where to download
 
-Every release is on the [Releases page](https://github.com/Balls0fSteel/Rookparcel/releases). The latest published release is 1.2.147. Each release has notes with the first-run steps per platform, and a `SHA256SUMS` file with the checksum of every download.
+Every release is on the [Releases page](https://github.com/Balls0fSteel/Rookparcel/releases). The latest published release is 1.3.0. Each release has notes with the first-run steps per platform, and a `SHA256SUMS` file with the checksum of every download.
 
 | Platform | File | What is inside |
 |---|---|---|
@@ -14,7 +14,7 @@ Every release is on the [Releases page](https://github.com/Balls0fSteel/Rookparc
 | Linux desktop, Flatpak | `Rookparcel-<version>-<arch>.flatpak` | the GTK 4 window on the GNOME 51 runtime from Flathub |
 | Linux, plain binaries | `rookparcel-<version>-linux-<arch>.tar.gz` | `rookparcel-gtk`, `rookparcel-nox`, the desktop entry and the systemd units; they use the system's GTK 4 (4.12 or newer) and OpenSSL 3 |
 | Linux server, headless | `rookparcel-nox-<version>-<arch>.AppImage` | `rookparcel-nox` with OpenSSL bundled |
-| macOS, Apple silicon or Intel | `Rookparcel-<version>-macos.dmg` | `Rookparcel.app`, the native macOS window, one app for both kinds of Mac (macOS 11 Big Sur or newer) |
+| macOS, Apple silicon or Intel | `Rookparcel-<version>-macos.dmg` | `Rookparcel.app`, the native macOS window, one app for both kinds of Mac (macOS 26 Tahoe or newer) |
 | macOS, headless | `rookparcel-nox-<version>-macos-<arch>.tar.gz` | `rookparcel-nox` for Apple silicon (`arm64`, macOS 11 or newer) and Intel (`x86_64`, macOS 10.14 or newer) |
 
 The window on Linux and the BSDs is the GTK version; on macOS it is a native Mac app. Both work like the Windows version; where they differ, the wiki pages say so. For running the headless daemon, see [Running rookparcel-nox](Running-rookparcel-nox).
@@ -73,7 +73,7 @@ The setup takes these switches, for scripts and administrators:
 For example, from an administrator prompt:
 
 ```
-rookparcel-1.2.147-windows-x64-setup.exe /S /ALLUSERS /ASSOCIATE=torrent,magnet
+rookparcel-1.3.0-windows-x64-setup.exe /S /ALLUSERS /ASSOCIATE=torrent,magnet
 ```
 
 ### The zip
@@ -90,7 +90,7 @@ To open `.torrent` files and `magnet:` links with the zip copy, tick the associa
 Each release's `SHA256SUMS` lists the SHA-256 of every file. In PowerShell:
 
 ```
-Get-FileHash .\rookparcel-1.2.147-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\rookparcel-1.3.0-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 The hash should match the file's line in `SHA256SUMS`.
@@ -103,8 +103,8 @@ The hash should match the file's line in `SHA256SUMS`.
 2. Make it executable and start it:
 
    ```bash
-   chmod +x Rookparcel-1.2.147-x86_64.AppImage
-   ./Rookparcel-1.2.147-x86_64.AppImage
+   chmod +x Rookparcel-1.3.0-x86_64.AppImage
+   ./Rookparcel-1.3.0-x86_64.AppImage
    ```
 
 3. Without FUSE 2 on the system, start it with `--appimage-extract-and-run` added.
@@ -117,7 +117,7 @@ The bundle holds the application; the runtime comes from Flathub. Add Flathub on
 
 ```bash
 flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user Rookparcel-1.2.147-x86_64.flatpak
+flatpak install --user Rookparcel-1.3.0-x86_64.flatpak
 flatpak run io.github.balls0fsteel.Rookparcel
 ```
 
@@ -147,7 +147,7 @@ Unpack it and start `rookparcel-gtk`. A `rookparcel.ini` file beside the binary 
 
 The disk image has these steps in `How to open Rookparcel.html`, and the website's [install guide](https://balls0fsteel.github.io/Rookparcel/install.html#macos) shows them with pictures.
 
-The app runs on macOS 11 Big Sur or newer, on Apple silicon and Intel Macs alike: the one `Rookparcel.app` holds both. Settings and torrents go to `~/Library/Application Support/Rookparcel/mac`.
+The app runs on macOS 26 Tahoe or newer, on Apple silicon and Intel Macs alike: the one `Rookparcel.app` holds both. On macOS 11 to 15, install the 1.2 line instead, [Rookparcel 1.2.153](https://github.com/Balls0fSteel/Rookparcel/releases/tag/v1.2.153) or a later 1.2 release: it gets security fixes until Apple stops updating macOS 15, and its update check offers only 1.2 releases there. *New in 1.3.0.* Settings and torrents go to `~/Library/Application Support/Rookparcel/mac`.
 
 ### Upgrading from the GTK version
 

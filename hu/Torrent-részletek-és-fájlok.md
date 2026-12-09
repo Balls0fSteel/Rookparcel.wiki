@@ -54,6 +54,8 @@ A torrent trackerei, soronként egy.
 | **Frissítés** | a következő bejelentésig hátralévő idő |
 | **Seedek**, **Peerek**, **Letöltve** | a swarm számai, ahogy a tracker jelenti őket |
 
+A trackerek fölött további három sor mutatja, az µTorrenthez hasonlóan, hogyan talál még peereket a torrent: **[DHT]**, **[Helyi peerkeresés]** és **[Peercsere]**. Az **Állapot** **Bejelentésre vár...**, amíg a DHT vagy a helyi keresés a torrent indulása óta nem jelentette be, utána **Működik**; **Nem működik**, ha a helyi keresésnek nincs hálózata a bejelentéshez; **Kikapcsolva**, ha a beállításokban vagy ennél a torrentnél ki van kapcsolva; **Privát torrenteknél kikapcsolva** privát torrentnél, amely csak a trackereit használja; üres, amíg a torrent áll. A **Seedek** és a **Peerek** az egyes utakon talált, a Rookparcel által még ismert peereket számolja, az ismert seedeket a **Seedek** alatt. Ezek a sorok bármilyen rendezésnél felül maradnak. *Új az 1.2.151-ben.*
+
 A trackerek azonnali elérésére használja a jobb gombos menü **Tracker frissítése** parancsát. Trackerek hozzáadásához, eltávolításához vagy átrendezéséhez használja a [Jellemzők](#torrent-jellemzői) ablakot.
 
 Kattintson egy oszlopfejlécre, hogy eszerint rendezze a trackereket, ahogy a [fájllistánál](#a-fájllista-rendezése): a **Seedek**, a **Peerek** és a **Letöltve** a legtöbbtől indul, a többi oszlop a legkisebbtől; a második kattintás megfordítja a sorrendet, a harmadik visszatér a torrent saját sorrendjéhez (a szintjeihez). Az a tracker, amely egy számot még nem jelentett, mindkét esetben alul marad. A Rookparcel megjegyzi a rendezést. *Új az 1.2.69-ben.*
@@ -67,14 +69,20 @@ A peerek, amelyekhez csatlakozik. A webes seed a címét az **IP** oszlopban mut
 | Oszlop | Jelentése |
 |---|---|
 | **IP** | a peer címe, utána [uTP], ha a kapcsolat uTP-t használ *(új az 1.2.97-ben)* |
+| **Port** | a peer portja *(új az 1.2.148-ban)* |
 | **Kliens** | a peer BitTorrent-programja |
 | **Jelzők** | lásd lent |
 | **%** | a torrent mekkora részével rendelkezik a peer |
 | **Letöltés**, **Feltöltés** | a sebesség ettől a peertől és ennek a peernek |
 | **Kér.** | a várakozó kérések, tőlünk és hozzánk |
 | **Letöltve**, **Feltöltve** | ezzel a peerrel az összesített adatok |
+| **Peer letöltés** | milyen gyorsan tölt le maga a peer, bárkitől, becsülve abból, hogy az elmúlt percben mely részeket jelezte nekünk megkapottnak; üres egy seednél, és amíg csak kevés részt jelzett *(új az 1.2.150-ben)* |
 
-Kattintson egy oszlopfejlécre, hogy eszerint rendezze a peereket: a **%**, a sebességek, a **Kér.** és az összesített adatok a legtöbbtől indulnak, az **IP**, a **Kliens** és a **Jelzők** a legkisebbtől (a címek szám szerint); a második kattintás megfordítja a sorrendet, a harmadik visszatér ahhoz a sorrendhez, amelyben a peerek érkeztek. A lista a peerek érkezése és távozása, valamint a számaik változása közben is megtartja a rendezést, és a kijelölt peerek kijelölve maradnak. A Rookparcel megjegyzi a rendezést. *Új az 1.2.69-ben.*
+A lap jobb gombos menüjében és a **Nézet ▾** alatt a **Port oszlop megjelenítése** kikapcsolja a **Port** oszlopot: ekkor a port az 1.2.148 előtti módon a cím után áll az **IP** oszlopban (`1.2.3.4:6881`). A Rookparcel megjegyzi a választást (a webes felület böngészőnként). *Új az 1.2.148-ban.*
+
+A mellette lévő **Peer letöltési sebességének megjelenítése** ki- és bekapcsolja a **Peer letöltés** oszlopot. Ezt a választást is megjegyzi a Rookparcel. *Új az 1.2.150-ben.*
+
+Kattintson egy oszlopfejlécre, hogy eszerint rendezze a peereket: a **%**, a sebességek, a **Kér.** és az összesített adatok a legtöbbtől indulnak, az **IP**, a **Port**, a **Kliens** és a **Jelzők** a legkisebbtől (a címek szám szerint); a második kattintás megfordítja a sorrendet, a harmadik visszatér ahhoz a sorrendhez, amelyben a peerek érkeztek. A lista a peerek érkezése és távozása, valamint a számaik változása közben is megtartja a rendezést, és a kijelölt peerek kijelölve maradnak. A Rookparcel megjegyzi a rendezést. *Új az 1.2.69-ben.*
 
 A **Jelzők** a µTorrent betűi:
 
@@ -117,7 +125,7 @@ A mappasor összeadja a fájljainak **Méret** és **Kész** értékét; részos
 
 Egy oszlop fejlécét oldalra húzva az oszlop áthelyezhető, az ablakokban és a webes felületen is. A Rookparcel megjegyzi a sorrendet (a webes felület böngészőnként), a **Darabok** oszlopét is, amíg a darabsávok látszanak. *Új az 1.2.98-ban.*
 
-A Fájlok lap fölötti sáv bal szélén a **Nézet ▾** a lap megjelenítési beállításait tartalmazza: **Fanézet** és **Darabsávok megjelenítése**. A Partnerek lap fölött az **Országok megállapítása** van benne. A jobb gombos menükben is megmaradnak. *Új az 1.2.103-ban a Windows-ablakban, az 1.2.105-ben a GTK-ablakban, a macOS-alkalmazásban és a webes felületen; a szűrőmező melletti Fanézet gombot váltja fel.*
+A Fájlok lap fölötti sáv bal szélén a **Nézet ▾** a lap megjelenítési beállításait tartalmazza: **Fanézet** és **Darabsávok megjelenítése**. A Partnerek lap fölött az **Országok megállapítása**, a **Port oszlop megjelenítése** és a **Peer letöltési sebességének megjelenítése** van benne. A jobb gombos menükben is megmaradnak. *Új az 1.2.103-ban a Windows-ablakban, az 1.2.105-ben a GTK-ablakban, a macOS-alkalmazásban és a webes felületen; a szűrőmező melletti Fanézet gombot váltja fel.*
 
 ### A fájllista rendezése
 

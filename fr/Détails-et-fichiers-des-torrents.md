@@ -54,6 +54,8 @@ Les trackers du torrent, une ligne chacun.
 | **Mise à jour dans** | temps avant la prochaine annonce |
 | **Sources**, **Pairs**, **Reçu** | les chiffres de l'essaim tels que le tracker les indique |
 
+Au-dessus des trackers, trois lignes de plus montrent les autres moyens du torrent de trouver des pairs, comme µTorrent : **[DHT]**, **[Découverte de pairs locaux]** et **[Échange de pairs]**. Leur **État** est **En attente d'annonce...** tant que le DHT ou la découverte locale n'a pas annoncé le torrent depuis son démarrage, puis **Fonctionne** ; **Ne fonctionne pas** quand la découverte locale n'a pas de réseau où annoncer ; **Désactivé** quand elle est coupée dans les réglages ou pour ce torrent ; **Désactivé pour les torrents privés** pour un torrent privé, qui n'utilise que ses trackers ; vide tant que le torrent est arrêté. **Sources** et **Pairs** comptent les pairs que chacun a trouvés et que Rookparcel connaît encore, les sources connues sous **Sources**. Ces lignes restent en haut quel que soit le tri. *Nouveau dans 1.2.151.*
+
 Pour contacter les trackers maintenant, utilisez **Mettre à jour le tracker** dans le menu contextuel. Pour ajouter, retirer ou réordonner des trackers, utilisez les [Propriétés](#propriétés-du-torrent).
 
 Cliquez sur l'en-tête d'une colonne pour trier les trackers selon celle-ci, comme dans la [liste des fichiers](#trier-la-liste-des-fichiers) : **Sources**, **Pairs** et **Reçu** commencent par le plus grand nombre, les autres colonnes par la plus petite valeur ; un deuxième clic inverse l'ordre, un troisième revient à l'ordre propre du torrent (ses niveaux). Un tracker qui n'a pas indiqué de nombre reste en bas dans les deux cas. Rookparcel se souvient du tri. *Nouveau dans la 1.2.69.*
@@ -67,14 +69,20 @@ Les pairs auxquels vous êtes connecté. Une source web affiche son adresse dans
 | Colonne | Signification |
 |---|---|
 | **IP** | l'adresse du pair, suivie de [uTP] quand la connexion utilise uTP *(nouveau dans la 1.2.97)* |
+| **Port** | le port du pair *(nouveau dans la 1.2.148)* |
 | **Client** | le programme BitTorrent du pair |
 | **Drapeaux** | voir ci-dessous |
 | **%** | la part du torrent que le pair possède |
 | **Réception**, **Envoi** | vitesse depuis et vers ce pair |
 | **Req.** | requêtes en attente, de nous et vers nous |
 | **Reçu**, **Envoyé** | totaux avec ce pair |
+| **Réception pair** | la vitesse à laquelle le pair lui-même télécharge, auprès de qui que ce soit, estimée d'après les pièces qu'il nous dit avoir reçues pendant la dernière minute ; vide pour une source et tant qu'il ne nous a signalé que peu de pièces *(nouveau dans la 1.2.150)* |
 
-Cliquez sur l'en-tête d'une colonne pour trier les pairs selon celle-ci : **%**, les vitesses, **Req.** et les totaux commencent par le plus grand nombre, **IP**, **Client** et **Drapeaux** par la plus petite valeur (les adresses par numéro) ; un deuxième clic inverse l'ordre, un troisième revient à l'ordre d'arrivée des pairs. La liste conserve son tri pendant que des pairs arrivent et partent et que leurs chiffres changent, et les pairs sélectionnés restent sélectionnés. Rookparcel se souvient du tri. *Nouveau dans la 1.2.69.*
+**Afficher la colonne Port**, dans le menu contextuel de l'onglet et sous **Affichage ▾**, masque la colonne **Port** : le port suit alors l'adresse dans la colonne **IP** (`1.2.3.4:6881`), comme avant la 1.2.148. Rookparcel se souvient du choix (l'interface Web, dans chaque navigateur). *Nouveau dans la 1.2.148.*
+
+**Afficher la vitesse de réception du pair**, juste à côté, masque et affiche la colonne **Réception pair**. Rookparcel se souvient aussi de ce choix. *Nouveau dans la 1.2.150.*
+
+Cliquez sur l'en-tête d'une colonne pour trier les pairs selon celle-ci : **%**, les vitesses, **Req.** et les totaux commencent par le plus grand nombre, **IP**, **Port**, **Client** et **Drapeaux** par la plus petite valeur (les adresses par numéro) ; un deuxième clic inverse l'ordre, un troisième revient à l'ordre d'arrivée des pairs. La liste conserve son tri pendant que des pairs arrivent et partent et que leurs chiffres changent, et les pairs sélectionnés restent sélectionnés. Rookparcel se souvient du tri. *Nouveau dans la 1.2.69.*
 
 Les **Drapeaux** sont les lettres de µTorrent :
 
@@ -117,7 +125,7 @@ Une ligne de dossier additionne la **Taille** et le **Fait** de ses fichiers ; e
 
 Faites glisser un en-tête de colonne sur le côté pour déplacer sa colonne, dans les fenêtres et dans l'interface Web. Rookparcel retient l'ordre (l'interface Web dans chaque navigateur), y compris celui de la colonne **Pièces** quand les barres de pièces sont affichées. *Nouveau dans la 1.2.98.*
 
-**Affichage ▾**, à gauche de la bande au-dessus de l'onglet Fichiers, regroupe les options d'affichage de l'onglet : **Arborescence** et **Afficher les barres de pièces**. Au-dessus de l'onglet Pairs, il propose **Résoudre les pays**. Les menus contextuels les gardent aussi. *Nouveau dans la 1.2.103 dans la fenêtre Windows, et dans la 1.2.105 dans la fenêtre GTK, l'app macOS et l'interface Web ; il remplace le bouton Arborescence qui se trouvait à côté de la zone de filtre.*
+**Affichage ▾**, à gauche de la bande au-dessus de l'onglet Fichiers, regroupe les options d'affichage de l'onglet : **Arborescence** et **Afficher les barres de pièces**. Au-dessus de l'onglet Pairs, il propose **Résoudre les pays**, **Afficher la colonne Port** et **Afficher la vitesse de réception du pair**. Les menus contextuels les gardent aussi. *Nouveau dans la 1.2.103 dans la fenêtre Windows, et dans la 1.2.105 dans la fenêtre GTK, l'app macOS et l'interface Web ; il remplace le bouton Arborescence qui se trouvait à côté de la zone de filtre.*
 
 ### Trier la liste des fichiers
 

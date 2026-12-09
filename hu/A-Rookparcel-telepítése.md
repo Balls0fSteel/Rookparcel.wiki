@@ -6,7 +6,7 @@ Ez az oldal felsorolja az egyes platformok letöltéseit, megmutatja, hogyan tel
 
 ## Honnan tölthető le
 
-Minden kiadás megtalálható a [Kiadások oldalon](https://github.com/Balls0fSteel/Rookparcel/releases). A legújabb kiadott verzió az 1.2.147. Minden kiadáshoz tartoznak kiadási jegyzetek az első indítás lépéseivel platformonként, valamint egy `SHA256SUMS` fájl, amely minden letöltés ellenőrző összegét tartalmazza.
+Minden kiadás megtalálható a [Kiadások oldalon](https://github.com/Balls0fSteel/Rookparcel/releases). A legújabb kiadott verzió az 1.3.0. Minden kiadáshoz tartoznak kiadási jegyzetek az első indítás lépéseivel platformonként, valamint egy `SHA256SUMS` fájl, amely minden letöltés ellenőrző összegét tartalmazza.
 
 | Platform | Fájl | Mi van benne |
 |---|---|---|
@@ -16,7 +16,7 @@ Minden kiadás megtalálható a [Kiadások oldalon](https://github.com/Balls0fSt
 | Linux asztali gép, Flatpak | `Rookparcel-<version>-<arch>.flatpak` | a GTK 4-es ablak a Flathubról származó GNOME 51 futtatókörnyezeten |
 | Linux, sima bináris fájlok | `rookparcel-<version>-linux-<arch>.tar.gz` | a `rookparcel-gtk`, a `rookparcel-nox`, az asztali bejegyzés és a systemd-egységek; a rendszer GTK 4-ét (4.12 vagy újabb) és OpenSSL 3-át használják |
 | Linux kiszolgáló, fej nélküli | `rookparcel-nox-<version>-<arch>.AppImage` | a `rookparcel-nox` beépített OpenSSL-lel |
-| macOS, Apple silicon vagy Intel | `Rookparcel-<version>-macos.dmg` | a `Rookparcel.app`, a natív macOS-es ablak, egyetlen alkalmazás mindkét Mac-típusra (macOS 11 Big Sur vagy újabb) |
+| macOS, Apple silicon vagy Intel | `Rookparcel-<version>-macos.dmg` | a `Rookparcel.app`, a natív macOS-es ablak, egyetlen alkalmazás mindkét Mac-típusra (macOS 26 Tahoe vagy újabb) |
 | macOS, fej nélküli | `rookparcel-nox-<version>-macos-<arch>.tar.gz` | a `rookparcel-nox` Apple siliconhoz (`arm64`, macOS 11 vagy újabb) és Intelhez (`x86_64`, macOS 10.14 vagy újabb) |
 
 Linuxon és a BSD-ken az ablak a GTK-s változat, macOS-en natív Mac-alkalmazás. Mindkettő a Windows-os változathoz hasonlóan működik; ahol eltérnek, a wiki oldalai megmondják. A fej nélküli démon futtatásáról lásd: [A rookparcel-nox futtatása](A-rookparcel-nox-futtatása).
@@ -75,7 +75,7 @@ A telepítő a következő kapcsolókat fogadja, szkriptekhez és rendszergazdá
 Például rendszergazdai parancssorból:
 
 ```
-rookparcel-1.2.147-windows-x64-setup.exe /S /ALLUSERS /ASSOCIATE=torrent,magnet
+rookparcel-1.3.0-windows-x64-setup.exe /S /ALLUSERS /ASSOCIATE=torrent,magnet
 ```
 
 ### A zip
@@ -92,7 +92,7 @@ Ha a zipből futó példánnyal szeretné megnyitni a `.torrent` fájlokat és a
 Minden kiadás `SHA256SUMS` fájlja felsorolja az összes fájl SHA-256 értékét. PowerShellben:
 
 ```
-Get-FileHash .\rookparcel-1.2.147-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\rookparcel-1.3.0-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Az ellenőrző összegnek meg kell egyeznie a fájl sorával a `SHA256SUMS` fájlban.
@@ -105,8 +105,8 @@ Az ellenőrző összegnek meg kell egyeznie a fájl sorával a `SHA256SUMS` fáj
 2. Tegye futtathatóvá, és indítsa el:
 
    ```bash
-   chmod +x Rookparcel-1.2.147-x86_64.AppImage
-   ./Rookparcel-1.2.147-x86_64.AppImage
+   chmod +x Rookparcel-1.3.0-x86_64.AppImage
+   ./Rookparcel-1.3.0-x86_64.AppImage
    ```
 
 3. Ha a rendszeren nincs FUSE 2, indítsa az `--appimage-extract-and-run` kapcsolóval kiegészítve.
@@ -119,7 +119,7 @@ A csomag az alkalmazást tartalmazza; a futtatókörnyezet a Flathubról jön. A
 
 ```bash
 flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user Rookparcel-1.2.147-x86_64.flatpak
+flatpak install --user Rookparcel-1.3.0-x86_64.flatpak
 flatpak run io.github.balls0fsteel.Rookparcel
 ```
 
@@ -149,7 +149,7 @@ A `rookparcel-nox-<version>-<arch>.AppImage` csak a démont tartalmazza, beépí
 
 A lemezkép ezeket a lépéseket a `How to open Rookparcel.html` fájlban tartalmazza, a webhely [telepítési útmutatója](https://balls0fsteel.github.io/Rookparcel/install.html#macos) pedig képekkel mutatja be.
 
-Az alkalmazás macOS 11 Big Sur vagy újabb rendszeren fut, Apple silicon és Intel Macen egyaránt: az az egy `Rookparcel.app` mindkettőt tartalmazza. A beállítások és a torrentek a `~/Library/Application Support/Rookparcel/mac` mappába kerülnek.
+Az alkalmazás macOS 26 Tahoe vagy újabb rendszeren fut, Apple silicon és Intel Macen egyaránt: az az egy `Rookparcel.app` mindkettőt tartalmazza. macOS 11–15 alatt helyette az 1.2-es sorozatot telepítse, a [Rookparcel 1.2.153](https://github.com/Balls0fSteel/Rookparcel/releases/tag/v1.2.153) vagy egy későbbi 1.2-es verziót: biztonsági javításokat kap, amíg az Apple frissíti a macOS 15-öt, és a frissítéskeresése ott csak 1.2-es verziókat ajánl. *Új az 1.3.0-ban.* A beállítások és a torrentek a `~/Library/Application Support/Rookparcel/mac` mappába kerülnek.
 
 ### Frissítés a GTK-s változatról
 

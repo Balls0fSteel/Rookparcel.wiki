@@ -10,12 +10,12 @@ Rookparcel se ofrece como cuatro programas:
 |---|---|---|
 | `rookparcel.exe` | Windows 10 y 11 | la ventana de Windows (GUI) |
 | `rookparcel-gtk` | Linux, BSD | la ventana GTK 4 (GUI): la misma ventana principal y los mismos diálogos, con algunas diferencias indicadas en cada página |
-| `Rookparcel.app` | macOS 11 o posterior, Apple silicon e Intel | la ventana nativa de macOS (GUI): la misma ventana principal y los mismos diálogos, con la barra de menús del Mac y los atajos con <kbd>⌘</kbd> |
+| `Rookparcel.app` | macOS 26 o posterior, Apple silicon e Intel | la ventana nativa de macOS (GUI): la misma ventana principal y los mismos diálogos, con la barra de menús del Mac y los atajos con <kbd>⌘</kbd> |
 | `rookparcel-nox` | todos | se ejecuta sin ventana y se controla desde un navegador mediante su interfaz web |
 
 La mayoría de las páginas describen la ventana de Windows y después indican qué cambia en la ventana GTK y en la interfaz web. La aplicación de macOS funciona como la ventana GTK; donde se diferencia, la página tiene una sección sobre macOS: [Instalar Rookparcel](Instalar-Rookparcel#macos), [Atajos de teclado](Atajos-de-teclado#macos), [Bandeja, notificaciones e inicio](Bandeja-notificaciones-e-inicio#macos), [Referencia de preferencias](Referencia-de-preferencias#diferencias-en-macos) y [Apagado automático](Apagado-automático). *La aplicación nativa de macOS es nueva en la 1.2.19; las versiones anteriores tienen la ventana GTK para Apple silicon en macOS.*
 
-**Versión:** el wiki sigue el código actual (1.2.147), que también es la versión publicada más reciente: [1.2.147](https://github.com/Balls0fSteel/Rookparcel/releases/latest). Las páginas indican en qué versión llegó una función más reciente.
+**Versión:** el wiki sigue el código actual (1.3.0), que también es la versión publicada más reciente: [1.3.0](https://github.com/Balls0fSteel/Rookparcel/releases/latest). Las páginas indican en qué versión llegó una función más reciente.
 
 **Otros idiomas:** [English](Home) · [Français](Accueil) · [Deutsch](Startseite) · [Magyar](Kezdőlap). Las traducciones siguen este wiki en inglés; donde difieren, la página en inglés es la válida.
 
