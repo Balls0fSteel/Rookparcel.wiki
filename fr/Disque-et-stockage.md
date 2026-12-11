@@ -74,11 +74,17 @@ Si vous quittez pendant que des fichiers sont déplacés, la fenêtre de fermetu
 
 Si seuls certains fichiers d'un torrent ont disparu (supprimés à la main ou par un antivirus), seuls leurs morceaux sont téléchargés de nouveau. Si vous supprimez à la main tout le dossier d'un torrent, le torrent est lui aussi retenu. Pour renoncer aux anciennes données d'un torrent retenu et le télécharger à nouveau, ou pour prendre ce qui se trouve maintenant sur le disque, utilisez **Forcer la vérification** : elle vérifie les fichiers présents et télécharge le reste.
 
+## Fichiers de plus de 4 Go sur un lecteur FAT32
+
+*Nouveau dans la version 1.3.14.* Les cartes mémoire et les clés USB sont souvent formatées en FAT32, qui ne peut pas contenir de fichier de 4 Go ou plus. Rookparcel le vérifie désormais avant de télécharger : un torrent qui a un tel fichier, enregistré sur un lecteur FAT32, s'arrête avec une erreur qui nomme le fichier et indique qu'il est **trop grand pour ce lecteur** (*too large for this drive*). Rien n'est créé sur le lecteur. Il en va de même quand vous faites passer un tel fichier de **Ne pas télécharger** au téléchargement, et un déplacement vers un lecteur FAT32 (à la main ou par **Déplacer les téléchargements terminés vers :**) ne déplace rien.
+
+Pour le télécharger, choisissez un dossier sur un autre lecteur, réglez le gros fichier sur **Ne pas télécharger**, ou formatez le lecteur en exFAT (le formatage l'efface), puis cliquez sur **Démarrer**. exFAT et les autres systèmes de fichiers courants n'ont pas cette limite.
+
 ## E/S disque intelligentes
 
 Les E/S disque intelligentes gardent l'ordinateur réactif pendant que Rookparcel lit et écrit. Leurs paramètres se trouvent dans **Options > Préférences > Jeux** (une page juste au-dessus d'Avancé dans la liste des pages).
 
-La case **Utiliser les E/S disque intelligentes** de l'Assistant de configuration active ou désactive d'un coup les quatre parties. Le réglage par lecteur est actif dès le départ ; la case ajoute les vérifications en douceur et le ralentissement quand un disque est occupé. *L'Assistant de configuration est nouveau dans la version 1.1.62. Les paramètres existent depuis la version 1.1.40 ; depuis la 1.2.79 ils sont sur la page Jeux, et les vérifications en douceur sont désactivées au départ.*
+La case **Utiliser les E/S disque intelligentes** de l'Assistant de configuration active ou désactive d'un coup les quatre parties. Le réglage par lecteur et, depuis la version 1.3.15, les téléchargements au rythme du disque sont actifs dès le départ ; la case ajoute les vérifications en douceur et le ralentissement des envois quand un disque est occupé. *L'Assistant de configuration est nouveau dans la version 1.1.62. Les paramètres existent depuis la version 1.1.40 ; depuis la 1.2.79 ils sont sur la page Jeux, et les vérifications en douceur sont désactivées au départ.*
 
 ### Vérification
 
@@ -112,12 +118,13 @@ Le Journal liste les lecteurs trouvés au démarrage, comme « Disk I/O: drive D
 
 ### Quand le disque est occupé
 
-Sous **Quand le disque est occupé**, les deux désactivés par défaut :
+Sous **Quand le disque est occupé** :
 
 | Paramètre | Signification |
 |---|---|
-| **Ralentir les téléchargements (écritures sur le disque)** | Tant qu'un lecteur répond aux écritures nettement plus lentement que d'habitude, divise par deux la vitesse de téléchargement pas à pas, sans jamais descendre sous 50 ko/s, puis la laisse remonter quand le disque est calme. |
-| **Ralentir les envois (lectures sur le disque)** | La même chose pour les envois, tant qu'un lecteur répond lentement aux lectures. Le partage envoie alors moins, ce qui compte sur les trackers qui comptabilisent votre ratio. |
+| **Ralentir les téléchargements (écritures sur le disque)** | *Activé par défaut depuis la version 1.3.15, et fonctionne autrement.* Les téléchargements suivent ce que chaque lecteur écrit vraiment. Rookparcel remet ses données au lecteur par lots d'environ une seconde d'écriture et attend chacun, au lieu de laisser des gigaoctets s'accumuler en mémoire. Tant qu'un lecteur prend du retard (une carte mémoire, une clé USB, un disque dur occupé), le téléchargement est limité un peu sous la vitesse que le lecteur accepte. Un lecteur qui suit n'est jamais limité. Avant la version 1.3.15 (désactivé par défaut), il se fiait à la durée de chaque écriture, ce qu'une carte mémoire ne montre pas avant de s'arrêter pendant des minutes. |
+| **Télécharger dans l'ordre tant que le disque est trop lent** | *Nouveau dans la version 1.3.16*, désactivé par défaut, sous la case précédente. Tant qu'un lecteur ne suit pas et que les téléchargements sont ralentis pour lui, les torrents enregistrés dessus téléchargent leurs pièces presque dans l'ordre : d'abord les 128 Mo suivants de chaque torrent, les plus rares d'entre eux en premier, puis le reste dans l'ordre. Une carte mémoire ou une clé USB écrit alors bien plus vite (mesuré sur une carte SD : 1 Go en 52 à 59 s sur une ligne à 40 Mo/s, contre 70 s avec le seul ralentissement et 96 s avant la 1.3.15), et un disque dur se déplace moins. L'essaim reçoit vos pièces rares un peu plus tard, seulement tant que le disque est la limite. Un torrent réglé sur **Téléchargement séquentiel** garde cet ordre. |
+| **Ralentir les envois (lectures sur le disque)** | Désactivé par défaut. Tant qu'un lecteur répond aux lectures nettement plus lentement que d'habitude, divise par deux la vitesse d'envoi pas à pas, sans jamais descendre sous 50 ko/s, puis la laisse remonter quand le disque est calme. Le partage envoie alors moins, ce qui compte sur les trackers qui comptabilisent votre ratio. |
 
 Ils ne relèvent jamais vos propres limites. Le ralentissement est un plafond par direction, partagé avec [Garder un ping bas](Garder-un-ping-bas) : le plafond le plus bas l'emporte. Tant qu'il retient une direction, la barre d'état l'affiche sous la forme « (auto ...) », et le Journal a une ligne pour cela.
 

@@ -97,6 +97,7 @@ A `run` a kapcsolók után `.torrent` fájlokat és magnet-hivatkozásokat is fo
 | `--webui [ADDR:]PORT` | Kiszolgálja a webes felületet és a qBittorrent-kompatibilis API-t. ADDR nélkül csak a `127.0.0.1` címen figyel. |
 | `--webui-user NAME` | A bejelentkezési név. Alapérték: `admin`. |
 | `--webui-pass PASS` | A jelszó, hash formájában tárolva. Ha nincs megadva (és nincs tárolt), az indításkor ideiglenes jelszót ír ki. |
+| `--webui-pass-file FILE` | Ugyanez, a jelszót a FILE fájlból (egy sor) olvasva, így a számítógép más felhasználói nem látják a folyamatlistában. *Újdonság az 1.3.9-es verzióban.* |
 | `--webui-save-root DIR` | Többször is megadható. A webes felület ekkor csak ezekbe a mappákba és alattuk menthet, helyezhet át és olvashat. Nélküle a bejelentkezéssel rendelkező bárki a nox fiókja által elérhető bármely mappát használhatja. |
 | `--webui-https` | HTTPS-t szolgál ki, első használatkor készített önaláírt tanúsítvánnyal. |
 | `--webui-remote-run-program` | Lehetővé teszi, hogy egy másik számítógépről érkező webes munkamenet módosítsa a [Program futtatása](A-beállítások-leírása#program-futtatása) beállításait, továbbra is csak a jelenlegi jelszóval. Nélküle ezek a sorok csak ugyanazon a számítógépen futó böngészőből módosíthatók. Olyan kiszolgálókhoz való, amelyeken nincs helyi böngésző, például egy konténerhez; soha nem tárolódik, ezért minden indításkor szerepelnie kell a parancssorban. A magán a kiszolgálón lévő fordított proxynak `X-Forwarded-For` fejlécet kell hozzáadnia, különben minden látogató ugyanazon a számítógépen lévő böngészőnek számít ([Program futtatása](A-beállítások-leírása#program-futtatása)). |
@@ -277,6 +278,8 @@ A `loginctl enable-linger` a kijelentkezés után is futva tartja. Ez az egység
 A **profilok** a `rookparcel-nox@.service` sablonegységeket használják: a `systemctl enable --now rookparcel-nox@work` a `work` profilt indítja. Alapértelmezés szerint nincs webes felületük, mert kettő nem osztozhat egy porton; adjon mindegyiknek sajátot a `systemctl edit rookparcel-nox@work` parancsban.
 
 A `systemctl reload rookparcel-nox` újratölti az IP-szűrőt. A kimenet a journalba kerül.
+
+**Az AppImage szolgáltatásként:** ne magát az AppImage-et indítsa egységből. Az a nox-ot egy FUSE-csatolásból futtatja, amelyet a systemd a nox-szal egy pillanatban állít le, és a nox ilyenkor mentés közben összeomolhat. Használja a Linux-archívum egyszerű programját, vagy bontsa ki egyszer az AppImage-et a `--appimage-extract` kapcsolóval, és a `squashfs-root/AppRun` fájlt indítsa. A tároló [`contrib/rookery`](https://github.com/Balls0fSteel/Rookparcel/tree/main/contrib/rookery) szkriptje ezt elvégzi, és menüt ad egy SSH-n át elért szerverhez: indítás és leállítás, a webes felület bejelentkezése, a naplók és a portok, valamint egy szolgáltatás, amely csak addig fut, amíg egy adott lemez csatolva van.
 
 ## FreeBSD
 

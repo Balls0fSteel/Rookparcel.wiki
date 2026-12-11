@@ -11,7 +11,7 @@ Environ dix secondes après son démarrage, puis toutes les 12 heures tant qu'il
 Quand une version plus récente est sortie :
 
 - Une boîte de question apparaît, une fois pour chaque nouvelle version.
-- Ensuite, un avis reste dans la barre d'état jusqu'à ce que vous cliquiez dessus : « Rookparcel 1.3.3 est disponible - cliquez ici pour le télécharger ».
+- Ensuite, un avis reste dans la barre d'état jusqu'à ce que vous cliquiez dessus : « Rookparcel 1.3.21 est disponible - cliquez ici pour le télécharger ».
 - L'onglet Journal contient aussi une ligne avec le lien.
 
 Pour rechercher tout de suite, choisissez **Aide > Rechercher des mises à jour** (sous macOS **Rookparcel > Rechercher des mises à jour**). Elle répond dans les deux cas, avec la version plus récente ou avec « Vous avez la version la plus récente ».
@@ -20,7 +20,7 @@ Pour rechercher tout de suite, choisissez **Aide > Rechercher des mises à jour*
 
 Un Rookparcel installé par l'installeur Windows peut installer lui-même la nouvelle version. *Nouveau dans la 1.1.40.*
 
-1. La question indique « Rookparcel 1.3.3 est disponible. Vous avez la version 1.2.81. Le télécharger et l'installer maintenant ? ». Cliquez sur **Télécharger et installer**. (**Ouvrir la page de téléchargement** ouvre à la place la page de la version dans votre navigateur ; **Annuler** ne fait rien.)
+1. La question indique « Rookparcel 1.3.21 est disponible. Vous avez la version 1.2.81. Le télécharger et l'installer maintenant ? ». Cliquez sur **Télécharger et installer**. (**Ouvrir la page de téléchargement** ouvre à la place la page de la version dans votre navigateur ; **Annuler** ne fait rien.)
 2. Une petite fenêtre montre la progression du téléchargement. Rookparcel vérifie l'installeur téléchargé avec le `SHA256SUMS` de la version avant de l'utiliser.
 3. Rookparcel demande : « Pour l'installer, Rookparcel se ferme maintenant et redémarre une fois l'installation terminée. Fermer et installer maintenant ? ». Cliquez sur **Oui**.
 4. Rookparcel enregistre tout et se ferme. L'installeur installe la nouvelle version en silence dans le même dossier et relance Rookparcel.
@@ -57,6 +57,16 @@ Dans la version GTK et l'application macOS, la question ouvre la page de la vers
 - **Flatpak :** le Flatpak n'a pas de recherche de mises à jour. Téléchargez le paquet plus récent depuis la [page des versions](https://github.com/Balls0fSteel/Rookparcel/releases) et installez-le comme dans [Installer Rookparcel](Installer-Rookparcel#flatpak).
 - **macOS :** quittez Rookparcel (**Rookparcel > Quitter Rookparcel**), puis faites glisser le nouveau `Rookparcel.app` de `Rookparcel-<version>-macos.dmg` dans Applications et remplacez l'ancien. Si Gatekeeper refuse la nouvelle copie, ouvrez-la comme dans [Installer Rookparcel](Installer-Rookparcel#macos). Le même `Rookparcel.app` fonctionne sur les Mac Apple silicon et Intel.
 - **macOS, depuis la version GTK :** les versions précédentes avaient un `Rookparcel.app` GTK pour Apple silicon. Remplacez-le de la même façon ; à son premier démarrage, la nouvelle application reprend les réglages et les torrents de l'ancienne. Voir [Installer Rookparcel](Installer-Rookparcel#passer-de-la-version-gtk).
+
+## Nouveautés après une mise à jour
+
+La première fois qu'une nouvelle version démarre, une fenêtre **Nouveautés** montre ce qu'elle et les versions que vous avez sautées ont ajouté, une page par fonction. *Nouveau dans la 1.3.17.* Quand une fonction a un réglage, la page le propose aussi, avec son texte d'aide : cochez-le ou décochez-le là et cliquez sur **Terminer**, ou cliquez sur **Ignorer** (ou appuyez sur <kbd>Esc</kbd>) pour tout laisser tel quel. Un réglage que vous avez déjà activé n'est plus demandé.
+
+- Elle n'apparaît qu'une fois. Que vous cliquiez sur **Terminer** ou sur **Ignorer**, elle ne revient pas pour cette version.
+- Elle attend la fenêtre : un Rookparcel qui démarre dans la zone de notification, réduit ou verrouillé l'affiche quand vous ouvrez la fenêtre.
+- Un premier démarrage affiche à la place l'[assistant de configuration](Premier-démarrage), si bien qu'une nouvelle installation n'affiche pas les Nouveautés.
+- **Aide > Nouveautés** affiche de nouveau toutes les pages à tout moment (sous macOS aussi dans le menu **Aide**).
+- Dans l'[interface Web](Interface-Web), elle s'ouvre au chargement de la page ; le bouton **Nouveautés** de la barre d'outils (sur un téléphone, le menu **...**) l'affiche de nouveau. L'interface Web de `rookparcel-nox` et une fenêtre de bureau qui s'y connecte en [mode à distance](Contrôle-à-distance) partagent la réponse : répondez dans l'une, et l'autre ne demande pas. Il en va de même pour l'interface Web qu'un Rookparcel de bureau sert lui-même.
 
 ## Versions bêta
 

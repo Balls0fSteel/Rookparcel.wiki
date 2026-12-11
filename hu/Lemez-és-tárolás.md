@@ -74,11 +74,17 @@ Az **Eltávolítás és > Adatok törlése** a `.!ut` vagy `.!qB` fájlt csak ak
 
 Ha egy torrentnek csak néhány fájlja tűnt el (kézzel vagy vírusirtó törölte), csak a darabjaik töltődnek le újra. Ha egy torrent teljes mappáját kézzel törli, a torrentet ugyanúgy visszatartja. Ha le akar mondani a visszatartott torrent régi adatairól és újra le akarja tölteni, vagy el akarja fogadni, ami most a lemezen van, használja a **Kényszerített ellenőrzés** parancsot: ez ellenőrzi a meglévő fájlokat, és letölti a többit.
 
+## 4 GB-nál nagyobb fájlok FAT32 meghajtón
+
+*Új az 1.3.14-ben.* A memóriakártyák és az USB-kulcsok gyakran FAT32 formázásúak, ez pedig nem tud 4 GB-os vagy nagyobb fájlt tárolni. A Rookparcel ezt most a letöltés előtt ellenőrzi: az a torrent, amelyben ilyen fájl van, és FAT32 meghajtóra menti, hibával leáll, amely megnevezi a fájlt, és azt mondja, hogy **túl nagy ehhez a meghajtóhoz** (*too large for this drive*). A meghajtón semmi sem jön létre. Ugyanez történik, ha egy ilyen fájlt a **Ne töltse le** értékről letöltésre állít, és a FAT32 meghajtóra való áthelyezés (kézzel vagy a **Kész letöltések áthelyezése ide:** beállítással) semmit sem helyez át.
+
+A letöltéshez válasszon mappát egy másik meghajtón, állítsa a nagy fájlt **Ne töltse le** értékre, vagy formázza a meghajtót exFAT-ra (a formázás törli), majd kattintson az **Indítás** gombra. Az exFAT-nak és a többi szokásos fájlrendszernek nincs ilyen korlátja.
+
 ## Okos lemez I/O
 
 Az okos lemez I/O reagálóképesen tartja a számítógépet, amíg a Rookparcel olvas és ír. A beállításai a **Beállítások > Tulajdonságok > Játék** oldalon vannak (a Haladó fölötti oldal az oldallistában).
 
-A Beállítási útmutató **Okos lemez I/O használata** négyzete mind a négy részt együtt kapcsolja be vagy ki. A meghajtónkénti hangolás kezdettől be van kapcsolva; a négyzet hozzáadja a kíméletes ellenőrzéseket és a lassítást, amíg a lemez foglalt. *A Beállítási útmutató az 1.1.62-ben új. A beállítások az 1.1.40 óta megvannak; az 1.2.79 óta a Játék oldalon vannak, és a kíméletes ellenőrzés kezdetben ki van kapcsolva.*
+A Beállítási útmutató **Okos lemez I/O használata** négyzete mind a négy részt együtt kapcsolja be vagy ki. A meghajtónkénti hangolás és az 1.3.15 óta a lemez tempójához igazodó letöltés kezdettől be van kapcsolva; a négyzet hozzáadja a kíméletes ellenőrzéseket és a feltöltések lassítását, amíg a lemez foglalt. *A Beállítási útmutató az 1.1.62-ben új. A beállítások az 1.1.40 óta megvannak; az 1.2.79 óta a Játék oldalon vannak, és a kíméletes ellenőrzés kezdetben ki van kapcsolva.*
 
 ### Ellenőrzés
 
@@ -112,12 +118,13 @@ A Napló kiírja az indításkor talált meghajtókat, például „Disk I/O: dr
 
 ### Ha a lemez foglalt
 
-A **Ha a lemez foglalt** alatt, mindkettő alapértelmezés szerint ki van kapcsolva:
+A **Ha a lemez foglalt** alatt:
 
 | Beállítás | Jelentés |
 |---|---|
-| **Letöltések lassítása (lemezírások)** | Amíg egy meghajtó az írásokra észrevehetően lassabban válaszol a szokásosnál, lépésenként felezi a letöltési sebességet, de 50 kB/s alá soha, és újra növekedni hagyja, amint a lemez megnyugszik. |
-| **Feltöltések lassítása (lemezolvasások)** | Ugyanez a feltöltésekre, amíg egy meghajtó lassan válaszol az olvasásokra. A megosztás ilyenkor kevesebbet tölt fel, ami az arányt számon tartó trackereknél számít. |
+| **Letöltések lassítása (lemezírások)** | *Az 1.3.15 óta alapértelmezés szerint be van kapcsolva, és másképp működik.* A letöltés ahhoz igazodik, amit az egyes meghajtók ténylegesen kiírnak. A Rookparcel nagyjából egy másodpercnyi írásnyi adagokban adja át az adatot a meghajtónak, és mindegyiket megvárja, ahelyett hogy gigabájtok gyűlnének fel a memóriában. Amíg egy meghajtó lemarad (memóriakártya, USB-kulcs, foglalt merevlemez), a letöltés kicsivel a meghajtó által bírt sebesség alá korlátozódik. A lépést tartó meghajtót soha nem korlátozza. Az 1.3.15 előtt (alapértelmezés szerint kikapcsolva) az egyes írások idejéhez igazodott, ezt viszont egy memóriakártya csak akkor mutatja, amikor percekre megáll. |
+| **Letöltés sorrendben, amíg a lemez túl lassú** | *Új az 1.3.16-ban*, alapértelmezés szerint ki van kapcsolva, a fenti négyzet alatt. Amíg egy meghajtó nem bírja a tempót, és miatta lassul a letöltés, az oda mentett torrentek nagyjából sorrendben töltik le a darabjaikat: először minden torrent következő 128 MB-ját, ezeken belül a legritkábbakat elsőként, aztán a többit sorban. Egy memóriakártya vagy USB-kulcs így sokkal gyorsabban ír (SD-kártyán mérve: 1 GB 52–59 s alatt egy 40 MB/s-os vonalon, szemben a csak lassítással mért 70 s-mal és az 1.3.15 előtti 96 s-mal), a merevlemez pedig kevesebbet keres. A raj valamivel később kapja meg Öntől a ritka darabokat, de csak amíg a lemez a szűk keresztmetszet. A torrent menü **Letöltés sorrendben** parancsával sorrendre állított torrent megtartja ezt a sorrendet. |
+| **Feltöltések lassítása (lemezolvasások)** | Alapértelmezés szerint ki van kapcsolva. Amíg egy meghajtó az olvasásokra észrevehetően lassabban válaszol a szokásosnál, lépésenként felezi a feltöltési sebességet, de 50 kB/s alá soha, és újra növekedni hagyja, amint a lemez megnyugszik. A megosztás ilyenkor kevesebbet tölt fel, ami az arányt számon tartó trackereknél számít. |
 
 Soha nem emelik meg az Ön saját korlátait. A lassítás irányonként egyetlen korlát, amelyen az [Alacsony ping](Alacsony-ping) is osztozik: az alacsonyabb korlát nyer. Amíg egy irányt visszatart, az állapotsor „(auto ...)” formában mutatja, a Naplóban pedig van róla egy sor.
 

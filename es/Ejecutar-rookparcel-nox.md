@@ -97,6 +97,7 @@ Para detenerlo, escriba `q` y pulse <kbd>Enter</kbd>, o pulse <kbd>Ctrl</kbd>+<k
 | `--webui [ADDR:]PORT` | Sirve la interfaz web y la API compatible con qBittorrent. Sin ADDR escucha solo en `127.0.0.1`. |
 | `--webui-user NAME` | El nombre de usuario. Valor predeterminado: `admin`. |
 | `--webui-pass PASS` | La contraseña, guardada como un hash. Sin una (y sin ninguna guardada), se muestra una contraseña temporal al inicio. |
+| `--webui-pass-file FILE` | Lo mismo, con la contraseña leída de FILE (una línea), para que otros usuarios del equipo no la vean en la lista de procesos. *Nuevo en 1.3.9.* |
 | `--webui-save-root DIR` | Puede indicarse varias veces. La interfaz web solo podrá entonces guardar, mover y leer en estas carpetas y por debajo de ellas. Sin esta opción, cualquiera con el inicio de sesión puede usar cualquier carpeta a la que llegue la cuenta de nox. |
 | `--webui-https` | Sirve HTTPS con un certificado autofirmado creado en el primer uso. |
 | `--webui-remote-run-program` | Permite que una sesión de la interfaz web desde otro equipo cambie [Ejecutar programa](Referencia-de-preferencias#ejecutar-programa), siempre con la contraseña actual. Sin ella, esas líneas solo se cambian desde un navegador del mismo equipo. Para servidores sin navegador local, como un contenedor; nunca se guarda, así que debe estar en la línea de órdenes en cada inicio. Un proxy inverso en el propio servidor debe añadir `X-Forwarded-For`, o cada visitante cuenta como un navegador del mismo equipo ([Ejecutar programa](Referencia-de-preferencias#ejecutar-programa)). |
@@ -277,6 +278,8 @@ loginctl enable-linger "$USER"
 Los **perfiles** usan las unidades de plantilla `rookparcel-nox@.service`: `systemctl enable --now rookparcel-nox@work` inicia el perfil `work`. No tienen interfaz web de forma predeterminada, porque dos no pueden compartir un puerto; dé a cada uno la suya en `systemctl edit rookparcel-nox@work`.
 
 `systemctl reload rookparcel-nox` recarga el filtro IP. La salida va al diario.
+
+**El AppImage en un servicio:** no inicie el propio AppImage desde una unidad. Ejecuta nox desde un montaje FUSE que systemd detiene en el mismo momento que nox, y nox puede fallar mientras guarda. Use el programa simple del archivo de Linux, o desempaquete el AppImage una vez con `--appimage-extract` e inicie `squashfs-root/AppRun`. El script [`contrib/rookery`](https://github.com/Balls0fSteel/Rookparcel/tree/main/contrib/rookery) del repositorio lo hace por usted y añade un menú para un servidor al que se accede por SSH: iniciar y detener, el inicio de sesión de la interfaz web, los registros y los puertos, y un servicio que solo funciona mientras un disco dado está montado.
 
 ## FreeBSD
 

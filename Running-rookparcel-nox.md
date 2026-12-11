@@ -95,6 +95,7 @@ To stop it, type `q` and press <kbd>Enter</kbd>, or press <kbd>Ctrl</kbd>+<kbd>C
 | `--webui [ADDR:]PORT` | Serves the Web UI and the qBittorrent-compatible API. Without ADDR it listens on `127.0.0.1` only. |
 | `--webui-user NAME` | The login name. Default `admin`. |
 | `--webui-pass PASS` | The password, stored as a hash. Without one (and none stored), a temporary password is printed at the start. |
+| `--webui-pass-file FILE` | The same, with the password read from FILE (one line), so other users of the computer cannot see it in the process list. *New in 1.3.9.* |
 | `--webui-save-root DIR` | Can be given several times. The Web UI may then save, move and read only in these folders and below them. Without it, anyone with the login can use any folder the nox account can reach. |
 | `--webui-https` | Serves HTTPS with a self-signed certificate made on first use. |
 | `--webui-remote-run-program` | Lets a Web UI session from another computer change [Run Program](Preferences-reference#run-program), still only with the current password. Without it those lines change only from a browser on the same computer. For servers with no local browser, such as a container; it is never stored, so it must be on the command line at every start. A reverse proxy on the server itself must add `X-Forwarded-For`, or every visitor counts as a browser on the same computer ([Run Program](Preferences-reference#run-program)). |
@@ -275,6 +276,8 @@ loginctl enable-linger "$USER"
 **Profiles** use the template units `rookparcel-nox@.service`: `systemctl enable --now rookparcel-nox@work` starts the profile `work`. They have no Web UI by default, because two cannot share a port; give each one its own in `systemctl edit rookparcel-nox@work`.
 
 `systemctl reload rookparcel-nox` reloads the IP filter. Output goes to the journal.
+
+**The AppImage in a service:** don't start the AppImage itself from a unit. It runs nox from a FUSE mount that systemd stops at the same moment as nox, and nox can then crash while saving. Use the plain binary from the Linux archive, or unpack the AppImage once with `--appimage-extract` and start `squashfs-root/AppRun`. The repository's [`contrib/rookery`](https://github.com/Balls0fSteel/Rookparcel/tree/main/contrib/rookery) script does that for you, and adds a menu for a server reached over SSH: start and stop, the Web UI login, the logs and ports, and a service that runs only while a given disk is mounted.
 
 ## FreeBSD
 

@@ -91,7 +91,7 @@ Faites un clic droit sur les en-têtes de colonnes, ou choisissez **Options > Co
 | **Nom** | le nom du torrent | oui |
 | **#** | sa place dans la file ; `*` quand il n'en a pas | oui |
 | **Taille** | la taille des fichiers que vous avez choisi de télécharger | oui |
-| **Fait** | la part téléchargée, en pourcentage | oui |
+| **Fait** | la part téléchargée, en pourcentage, sur une barre dont la couleur montre l'état : bleu en téléchargement, bleu-vert en partage, vert terminé (complet et sans partage), gris arrêté ou en file avant d'être complet, ambre en vérification ou en déplacement, rouge une erreur. *Partage et terminé distingués depuis 1.3.6.* | oui |
 | **État** | ce que fait le torrent (voir plus bas) | oui |
 | **Sources** | les sources connectées, et entre parenthèses les sources de tout l'essaim quand le tracker les indique | oui |
 | **Pairs** | les pairs connectés, et entre parenthèses les pairs de l'essaim | oui |
@@ -152,6 +152,8 @@ De gauche à droite :
 | **E : ... T : ...** | la vitesse d'envoi, et le total envoyé pendant cette session |
 
 Quand **Garder un ping bas** freine les vitesses, les éléments de vitesse ajoutent la limite automatique, par exemple « R : 400 kB/s (auto 450 kB/s) T : 2.10 GB ».
+
+*Nouveau en 1.3.4 :* un clic (ou clic droit) sur l'élément de réception ou d'envoi ouvre un menu des limites globales : **Illimitée**, de 10 à 5000 kB/s avec celle en vigueur cochée, et **Personnalisée...**, qui ouvre Préférences > Bande passante. Tant qu'une limite est fixée, l'élément l'affiche, par exemple « R : 1.2 MB/s (limite 500 kB/s) T : 3.40 GB ». Pendant les heures Limité du planificateur, il montre la limite du planificateur et le menu est grisé. Le menu de la zone de notification propose les mêmes choix sous **Définir la limite de réception** et **Définir la limite d'envoi**, tout comme la barre d'état de l'interface web.
 
 *Nouveau dans la 1.1.58 :* tant que **Utiliser uniquement ce réseau** ne trouve aucune carte correspondante, l'élément réseau indique « En attente du réseau », et le survoler montre votre adresse telle que les trackers la voient. Le texte **Port ... déjà utilisé** est venu avec les profils dans la 1.1.45.
 

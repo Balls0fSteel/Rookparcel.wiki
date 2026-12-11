@@ -39,6 +39,7 @@ Die Übersicht über einen Torrent.
 | **Hinzugefügt am:**, **Abgeschlossen am:** | Datumsangaben |
 | **Teile:** | „1200 x 1.00 MB (800 vorhanden)“: die Anzahl der Teile, ihre Größe und wie viele Sie haben |
 | **Hash:** | der Info-Hash des Torrents |
+| **Kommentar:** | der Kommentar aus der `.torrent`-Datei, in einer Zeile; fehlt, wenn sie keinen hat. *Neu in 1.3.6.* |
 | **Ihre Adresse laut Trackern:** | Ihre öffentliche Adresse, damit Sie erkennen, ob Ihr VPN verwendet wird. *Neu in 1.1.58.* |
 
 ## Tracker
@@ -123,7 +124,9 @@ Die Dateien des Torrents in ihren Ordnern, so wie das [Fenster „Torrent hinzuf
 
 Eine Ordnerzeile addiert **Größe** und **Fertig** ihrer Dateien; sie hat keine Teile-Spalten.
 
-Ziehen Sie eine Spaltenüberschrift zur Seite, um die Spalte zu verschieben, in den Fenstern und in der Web-Oberfläche. Rookparcel merkt sich die Reihenfolge (die Web-Oberfläche in jedem Browser), auch die der Spalte **Stücke**, solange die Stückbalken angezeigt werden. *Neu in 1.2.98.*
+Ziehen Sie eine Spaltenüberschrift zur Seite, um die Spalte zu verschieben, in den Fenstern und in der Web-Oberfläche. Rookparcel merkt sich die Reihenfolge (die Web-Oberfläche in jedem Browser), auch die der Spalte **Teile**, solange die Stückbalken angezeigt werden. *Neu in 1.2.98.*
+
+Dasselbe gilt für die Tabs **Tracker**, **Peers** und **Teile**; mit einem **Rechtsklick auf eine Spaltenüberschrift** in einer der vier Tabellen erscheint die Liste ihrer Spalten, jede angezeigte mit Haken: Ein Klick blendet eine Spalte aus oder wieder ein (die erste Spalte bleibt). Rookparcel merkt sich die ausgeblendeten Spalten und die Reihenfolge je Tab (die Web-Oberfläche in jedem Browser); die Schalter für Port, Peer-Download und Stückbalken sind dieselben Spalten. War ein Tab nach einer Spalte sortiert, die Sie ausblenden, kehrt er zu seiner eigenen Reihenfolge zurück. *Neu in 1.3.7, Issue #24.*
 
 **Ansicht ▾** links in der Leiste über der Registerkarte „Dateien“ enthält deren Anzeigeoptionen: **Baumansicht** und **Stückbalken anzeigen**. Über der Registerkarte „Peers“ enthält es **Länder ermitteln**, **Spalte „Port“ anzeigen** und **Download-Geschwindigkeit des Peers anzeigen**. Die Kontextmenüs behalten sie ebenfalls. *Neu in 1.2.103 im Windows-Fenster, im GTK-Fenster, in der macOS-App und in der Web-Oberfläche in 1.2.105; es ersetzt die Schaltfläche „Baumansicht“ neben dem Filterfeld.*
 
@@ -254,7 +257,7 @@ Wählen Sie mehrere Torrents aus und öffnen Sie die Eigenschaften, um sie gemei
 
 ## In der Web-UI
 
-- Dieselben sieben Reiter. Der Reiter „Allgemein“ zeigt zusätzlich **Erstellt am:**, **Erstellt mit:**, **Tracker:** und **Kommentar:**.
+- Dieselben sieben Reiter. Der Reiter „Allgemein“ zeigt zusätzlich **Erstellt am:**, **Erstellt mit:** und **Tracker:**.
 - Klicken Sie auf eine Spaltenüberschrift in der Tabelle eines Reiters, um danach zu sortieren.
 - Auch der Reiter „Dateien“ hat das Feld **Dateien filtern**. Sein Kontextmenü enthält die vier Prioritäten: **Hohe Priorität**, **Normale Priorität**, **Niedrige Priorität** und **Nicht herunterladen**. Dateien öffnen und „Verschieben...“ sind aus einem Browser nicht möglich.
 - **Eigenschaften** im Torrent-Menü öffnet dasselbe Fenster „Torrent-Eigenschaften“.

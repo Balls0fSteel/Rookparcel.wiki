@@ -89,7 +89,7 @@ Right-click the column headers, or choose **Options > Columns** (in the macOS ap
 | **Name** | the torrent's name | yes |
 | **#** | its place in the queue; `*` when it has none | yes |
 | **Size** | the size of the files you chose to download | yes |
-| **Done** | how much is downloaded, in percent | yes |
+| **Done** | how much is downloaded, in percent, on a bar whose colour shows the state: blue downloading, teal seeding, green finished (complete and not seeding), grey stopped or queued before it is complete, amber checking or moving, red an error. *Seeding and finished told apart in 1.3.6.* | yes |
 | **Status** | what the torrent is doing (see below) | yes |
 | **Seeds** | seeds connected, and in brackets the seeds in the whole swarm when the tracker reports it | yes |
 | **Peers** | peers connected, and in brackets the peers in the swarm | yes |
@@ -150,6 +150,8 @@ From left to right:
 | **U: ... T: ...** | upload speed, and total uploaded this session |
 
 With **Keep ping low** holding the speeds down, the speed parts add the automatic limit, for example "D: 400 kB/s (auto 450 kB/s) T: 2.10 GB".
+
+*New in 1.3.4:* a click (or right-click) on the download or upload part opens a menu of global limits: **Unlimited**, 10 to 5000 kB/s with the one set checked, and **Custom...**, which opens Preferences > Bandwidth. While a limit is set the part shows it, for example "D: 1.2 MB/s (limit 500 kB/s) T: 3.40 GB". During the scheduler's Limited hours it shows the scheduler's limit and the menu is greyed. The tray menu has the same choices under **Set Download Limit** and **Set Upload Limit**, and so does the Web UI's status bar.
 
 *New in 1.1.58:* while **Use only this network** finds no matching adapter, the network part says "Waiting for the network", and hovering it shows your address as trackers see it. The **Port ... in use** text came with profiles in 1.1.45.
 

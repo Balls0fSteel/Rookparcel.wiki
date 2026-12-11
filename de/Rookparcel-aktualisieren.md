@@ -11,7 +11,7 @@ Etwa zehn Sekunden nach dem Start von Rookparcel und danach alle 12 Stunden, sol
 Ist eine neuere Version erschienen:
 
 - Ein Fragefenster erscheint, einmal für jede neue Version.
-- Danach bleibt ein Hinweis in der Statusleiste, bis Sie darauf klicken: „Rookparcel 1.3.3 ist verfügbar - zum Herunterladen hier klicken“.
+- Danach bleibt ein Hinweis in der Statusleiste, bis Sie darauf klicken: „Rookparcel 1.3.21 ist verfügbar - zum Herunterladen hier klicken“.
 - Der Reiter Protokoll hat ebenfalls eine Zeile mit dem Link.
 
 Um sofort zu prüfen, wählen Sie **Hilfe > Nach Updates suchen** (unter macOS **Rookparcel > Nach Updates suchen**). Es antwortet in beiden Fällen, mit der neueren Version oder mit „Sie haben die neueste Version“.
@@ -20,7 +20,7 @@ Um sofort zu prüfen, wählen Sie **Hilfe > Nach Updates suchen** (unter macOS *
 
 Ein Rookparcel, das mit dem Windows-Setup installiert wurde, kann die neue Version selbst installieren. *Neu in 1.1.40.*
 
-1. Die Frage lautet „Rookparcel 1.3.3 ist verfügbar. Sie haben 1.2.81. Jetzt herunterladen und installieren?“. Klicken Sie auf **Herunterladen und installieren**. (**Downloadseite öffnen** öffnet stattdessen die Release-Seite in Ihrem Browser; **Abbrechen** tut nichts.)
+1. Die Frage lautet „Rookparcel 1.3.21 ist verfügbar. Sie haben 1.2.81. Jetzt herunterladen und installieren?“. Klicken Sie auf **Herunterladen und installieren**. (**Downloadseite öffnen** öffnet stattdessen die Release-Seite in Ihrem Browser; **Abbrechen** tut nichts.)
 2. Ein kleines Fenster zeigt den Fortschritt des Downloads. Rookparcel prüft das heruntergeladene Setup gegen die `SHA256SUMS` der Version, bevor es es verwendet.
 3. Rookparcel fragt: „Zum Installieren wird Rookparcel jetzt beendet und nach dem Setup neu gestartet. Jetzt beenden und installieren?“. Klicken Sie auf **Ja**.
 4. Rookparcel speichert alles und schließt sich. Das Setup installiert die neue Version still in denselben Ordner und startet Rookparcel erneut.
@@ -57,6 +57,16 @@ In der GTK-Version und der macOS-App öffnet die Frage die Release-Seite.
 - **Flatpak:** Das Flatpak hat keine Update-Prüfung. Laden Sie das neuere Bundle von der [Releases-Seite](https://github.com/Balls0fSteel/Rookparcel/releases) herunter und installieren Sie es wie unter [Rookparcel installieren](Rookparcel-installieren#flatpak).
 - **macOS:** Beenden Sie Rookparcel (**Rookparcel > Rookparcel beenden**), ziehen Sie dann das neue `Rookparcel.app` aus `Rookparcel-<version>-macos.dmg` nach „Programme“ und ersetzen Sie das alte. Weist Gatekeeper die neue Kopie ab, öffnen Sie sie wie unter [Rookparcel installieren](Rookparcel-installieren#macos). Dasselbe `Rookparcel.app` läuft auf Macs mit Apple Silicon und mit Intel.
 - **macOS, von der GTK-Version:** Frühere Versionen hatten ein GTK-`Rookparcel.app` für Apple Silicon. Ersetzen Sie es auf dieselbe Weise; beim ersten Start übernimmt die neue App die Einstellungen und Torrents der alten. Siehe [Rookparcel installieren](Rookparcel-installieren#von-der-gtk-version-umsteigen).
+
+## Neuigkeiten nach einem Update
+
+Wenn eine neue Version zum ersten Mal startet, zeigt ein Fenster **Neuigkeiten**, was sie und die übersprungenen Versionen hinzugefügt haben, eine Seite pro Funktion. *Neu in 1.3.17.* Hat eine Funktion eine Einstellung, steht diese mit ihrem Hilfetext auch auf der Seite: Kreuzen Sie sie dort an oder ab und klicken Sie auf **Fertig stellen**, oder klicken Sie auf **Überspringen** (oder drücken Sie <kbd>Esc</kbd>), um alles so zu lassen, wie es ist. Nach einer Einstellung, die Sie schon eingeschaltet haben, wird nicht noch einmal gefragt.
+
+- Es kommt einmal. Ob Sie auf **Fertig stellen** oder auf **Überspringen** klicken, für diese Version kommt es nicht wieder.
+- Es wartet auf das Fenster: Ein Rookparcel, das im Infobereich, minimiert oder gesperrt startet, zeigt es, wenn Sie das Fenster öffnen.
+- Ein erster Start zeigt stattdessen den [Einrichtungsassistenten](Erster-Start), daher zeigt eine neue Installation keine Neuigkeiten.
+- **Hilfe > Neuigkeiten** zeigt jederzeit wieder alle Seiten (unter macOS ebenfalls im Menü **Hilfe**).
+- In der [Weboberfläche](Weboberfläche) öffnet es sich beim Laden der Seite; die Schaltfläche **Neuigkeiten** der Symbolleiste (auf einem Smartphone das Menü **...**) zeigt es erneut. Die Weboberfläche von `rookparcel-nox` und ein im [Fernsteuerungsmodus](Fernsteuerung) damit verbundenes Desktop-Fenster teilen sich die Antwort: Beantworten Sie es in einem, fragt das andere nicht. Dasselbe gilt für die Weboberfläche, die ein Desktop-Rookparcel selbst bereitstellt.
 
 ## Beta-Versionen
 

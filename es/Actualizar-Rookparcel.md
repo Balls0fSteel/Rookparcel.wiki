@@ -11,7 +11,7 @@ Unos diez segundos después de iniciarse, y después cada 12 horas mientras se e
 Cuando hay una versión más reciente:
 
 - Aparece un cuadro de pregunta, una vez por cada versión nueva.
-- Después, un aviso permanece en la barra de estado hasta que haga clic en él: «Rookparcel 1.3.3 está disponible - haga clic aquí para descargarlo».
+- Después, un aviso permanece en la barra de estado hasta que haga clic en él: «Rookparcel 1.3.21 está disponible - haga clic aquí para descargarlo».
 - La pestaña Registro tiene también una línea con el enlace.
 
 Para comprobar al instante, elija **Ayuda > Buscar actualizaciones** (en macOS **Rookparcel > Buscar actualizaciones**). Responde en cualquier caso, con la versión más reciente o con «Tiene la versión más reciente».
@@ -20,7 +20,7 @@ Para comprobar al instante, elija **Ayuda > Buscar actualizaciones** (en macOS *
 
 Un Rookparcel instalado con el instalador de Windows puede instalar la versión nueva por sí mismo. *Nuevo en la 1.1.40.*
 
-1. La pregunta dice «Rookparcel 1.3.3 está disponible. Tiene la versión 1.2.81. ¿Descargarlo e instalarlo ahora?». Haga clic en **Descargar e instalar**. (**Abrir la página de descarga** abre en cambio la página de la versión en su navegador; **Cancelar** no hace nada.)
+1. La pregunta dice «Rookparcel 1.3.21 está disponible. Tiene la versión 1.2.81. ¿Descargarlo e instalarlo ahora?». Haga clic en **Descargar e instalar**. (**Abrir la página de descarga** abre en cambio la página de la versión en su navegador; **Cancelar** no hace nada.)
 2. Una ventana pequeña muestra el progreso de la descarga. Rookparcel comprueba el instalador descargado con el `SHA256SUMS` de la versión antes de usarlo.
 3. Rookparcel pregunta: «Para instalarlo, Rookparcel se cierra ahora y se inicia de nuevo cuando termine el instalador. ¿Cerrar e instalar ahora?». Haga clic en **Sí**.
 4. Rookparcel guarda todo y se cierra. El instalador instala la versión nueva en silencio en la misma carpeta y vuelve a iniciar Rookparcel.
@@ -57,6 +57,16 @@ En la versión GTK y en la aplicación de macOS, la pregunta abre la página de 
 - **Flatpak:** el Flatpak no tiene comprobación de actualizaciones. Descargue el paquete más reciente de la [página de versiones publicadas](https://github.com/Balls0fSteel/Rookparcel/releases) e instálelo como en [Instalar Rookparcel](Instalar-Rookparcel#flatpak).
 - **macOS:** cierre Rookparcel (**Rookparcel > Salir de Rookparcel**), arrastre el nuevo `Rookparcel.app` desde `Rookparcel-<version>-macos.dmg` a Aplicaciones y reemplace el antiguo. Si Gatekeeper rechaza la copia nueva, ábrala como en [Instalar Rookparcel](Instalar-Rookparcel#macos). El mismo `Rookparcel.app` funciona en Mac con Apple silicon y con Intel.
 - **macOS, desde la versión GTK:** las versiones anteriores tenían un `Rookparcel.app` GTK para Apple silicon. Reemplácelo de la misma manera; en su primer inicio, la aplicación nueva toma los ajustes y torrents de la antigua. Consulte [Instalar Rookparcel](Instalar-Rookparcel#actualizar-desde-la-versión-gtk).
+
+## Novedades después de una actualización
+
+La primera vez que se inicia una versión nueva, una ventana **Novedades** muestra lo que añadieron ella y las versiones que se saltó, una página por función. *Nuevo en la 1.3.17.* Cuando una función tiene un ajuste, la página también lo incluye, con su texto de ayuda: márquelo o desmárquelo ahí y haga clic en **Finalizar**, o haga clic en **Omitir** (o pulse <kbd>Esc</kbd>) para dejarlo todo como está. Un ajuste que ya había activado no se vuelve a preguntar.
+
+- Aparece una sola vez. Tanto si hace clic en **Finalizar** como en **Omitir**, no vuelve a aparecer para esa versión.
+- Espera a la ventana: un Rookparcel que se inicia en la bandeja, minimizado o bloqueado lo muestra cuando abre la ventana.
+- Un primer inicio muestra en su lugar la [Guía de configuración](Primer-inicio), así que una instalación nueva no muestra Novedades.
+- **Ayuda > Novedades** vuelve a mostrar todas las páginas en cualquier momento (en macOS, también en el menú **Ayuda**).
+- En la [Interfaz web](Interfaz-web) se abre al cargarse la página; el botón **Novedades** de la barra de herramientas (en un teléfono, el menú **...**) lo vuelve a mostrar. La interfaz web de `rookparcel-nox` y una ventana de escritorio conectada a ella en [modo remoto](Control-remoto) comparten la respuesta: si responde en una, la otra no pregunta. Lo mismo vale para la interfaz web que sirve el propio Rookparcel de escritorio.
 
 ## Versiones beta
 

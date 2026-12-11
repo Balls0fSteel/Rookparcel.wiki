@@ -97,6 +97,7 @@ Um es zu beenden, geben Sie `q` ein und drücken Sie <kbd>Enter</kbd>, oder drü
 | `--webui [ADDR:]PORT` | Stellt die Web-UI und die qBittorrent-kompatible API bereit. Ohne ADDR lauscht es nur auf `127.0.0.1`. |
 | `--webui-user NAME` | Der Anmeldename. Standard `admin`. |
 | `--webui-pass PASS` | Das Passwort, als Hash gespeichert. Ohne eines (und ohne gespeichertes) wird beim Start ein vorläufiges Passwort ausgegeben. |
+| `--webui-pass-file FILE` | Dasselbe, mit dem Passwort aus FILE (eine Zeile), sodass andere Benutzer des Computers es nicht in der Prozessliste sehen. *Neu in 1.3.9.* |
 | `--webui-save-root DIR` | Kann mehrfach angegeben werden. Die Web-UI darf dann nur in diesen Ordnern und darunter speichern, verschieben und lesen. Ohne sie kann jeder mit der Anmeldung jeden Ordner verwenden, den das nox-Konto erreichen kann. |
 | `--webui-https` | Stellt HTTPS mit einem selbstsignierten Zertifikat bereit, das bei der ersten Verwendung erstellt wird. |
 | `--webui-remote-run-program` | Lässt eine Web-UI-Sitzung von einem anderen Computer [Programm ausführen](Einstellungen-im-Überblick#programm-ausführen) ändern, weiterhin nur mit dem aktuellen Passwort. Ohne sie lassen sich diese Zeilen nur von einem Browser auf demselben Computer ändern. Für Server ohne lokalen Browser, etwa einen Container; sie wird nie gespeichert und muss deshalb bei jedem Start auf der Kommandozeile stehen. Ein Reverse-Proxy auf dem Server selbst muss `X-Forwarded-For` hinzufügen, sonst zählt jeder Besucher als Browser auf demselben Computer ([Programm ausführen](Einstellungen-im-Überblick#programm-ausführen)). |
@@ -277,6 +278,8 @@ loginctl enable-linger "$USER"
 **Profile** verwenden die Vorlagen-Units `rookparcel-nox@.service`: `systemctl enable --now rookparcel-nox@work` startet das Profil `work`. Sie haben standardmäßig keine Web-UI, weil zwei sich keinen Port teilen können; geben Sie jedem in `systemctl edit rookparcel-nox@work` einen eigenen.
 
 `systemctl reload rookparcel-nox` lädt den IP-Filter neu. Die Ausgabe geht ins Journal.
+
+**Das AppImage in einem Dienst:** Starten Sie nicht das AppImage selbst aus einer Unit. Es führt nox aus einem FUSE-Mount aus, den systemd im selben Moment wie nox beendet, und nox kann dann beim Speichern abstürzen. Verwenden Sie das einfache Programm aus dem Linux-Archiv, oder entpacken Sie das AppImage einmal mit `--appimage-extract` und starten Sie `squashfs-root/AppRun`. Das Skript [`contrib/rookery`](https://github.com/Balls0fSteel/Rookparcel/tree/main/contrib/rookery) im Repository erledigt das für Sie und bietet ein Menü für einen Server, den Sie per SSH erreichen: Starten und Beenden, die Web-UI-Anmeldung, die Protokolle und Ports sowie einen Dienst, der nur läuft, solange ein bestimmtes Laufwerk eingehängt ist.
 
 ## FreeBSD
 

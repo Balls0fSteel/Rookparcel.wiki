@@ -39,6 +39,7 @@ La vue d'ensemble d'un torrent.
 | **Ajouté le :**, **Terminé le :** | dates |
 | **Pièces :** | « 1200 x 1.00 MB (have 800) » : le nombre de pièces, leur taille, et combien vous en avez |
 | **Hash :** | le hash d'information (info-hash) du torrent |
+| **Commentaire :** | le commentaire écrit dans le fichier `.torrent`, sur une ligne ; absent quand il n'y en a pas. *Nouveau dans 1.3.6.* |
 | **Votre adresse vue par les trackers :** | votre adresse publique, pour que vous puissiez savoir si votre VPN est utilisé. *Nouveau dans la 1.1.58.* |
 
 ## Trackers
@@ -124,6 +125,8 @@ Les fichiers du torrent dans leurs dossiers, comme les montre la [fenêtre Ajout
 Une ligne de dossier additionne la **Taille** et le **Fait** de ses fichiers ; elle n'a pas de colonnes de pièces.
 
 Faites glisser un en-tête de colonne sur le côté pour déplacer sa colonne, dans les fenêtres et dans l'interface Web. Rookparcel retient l'ordre (l'interface Web dans chaque navigateur), y compris celui de la colonne **Pièces** quand les barres de pièces sont affichées. *Nouveau dans la 1.2.98.*
+
+Il en va de même pour les onglets **Trackers**, **Pairs** et **Pièces**, et un **clic droit sur l'en-tête d'une colonne** de l'un des quatre tableaux affiche la liste de ses colonnes, avec une coche sur chacune de celles qui sont affichées : un clic masque une colonne ou la réaffiche (la première colonne reste). Rookparcel retient les colonnes masquées et l'ordre de chaque onglet (l'interface Web dans chaque navigateur) ; les commandes Port, Débit du pair et Barres de pièces sont les mêmes colonnes. Un onglet trié par une colonne que vous masquez revient à son propre ordre. *Nouveau dans la 1.3.7, ticket #24.*
 
 **Affichage ▾**, à gauche de la bande au-dessus de l'onglet Fichiers, regroupe les options d'affichage de l'onglet : **Arborescence** et **Afficher les barres de pièces**. Au-dessus de l'onglet Pairs, il propose **Résoudre les pays**, **Afficher la colonne Port** et **Afficher la vitesse de réception du pair**. Les menus contextuels les gardent aussi. *Nouveau dans la 1.2.103 dans la fenêtre Windows, et dans la 1.2.105 dans la fenêtre GTK, l'app macOS et l'interface Web ; il remplace le bouton Arborescence qui se trouvait à côté de la zone de filtre.*
 
@@ -254,7 +257,7 @@ Sélectionnez plusieurs torrents et ouvrez les Propriétés pour les modifier en
 
 ## Dans l'interface web
 
-- Les mêmes sept onglets. L'onglet Général affiche aussi **Créé le :**, **Créé par :**, **Trackers :** et **Commentaire :**.
+- Les mêmes sept onglets. L'onglet Général affiche aussi **Créé le :**, **Créé par :** et **Trackers :**.
 - Cliquez sur l'en-tête d'une colonne dans le tableau d'un onglet pour trier selon celle-ci.
 - L'onglet Fichiers a aussi la zone **Filtrer les fichiers**. Son menu contextuel propose les quatre priorités : **Priorité haute**, **Priorité normale**, **Priorité basse** et **Ne pas télécharger**. L'ouverture des fichiers et Déplacer ne sont pas disponibles depuis un navigateur.
 - **Propriétés** dans le menu du torrent ouvre la même fenêtre Propriétés du torrent.

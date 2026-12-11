@@ -91,7 +91,7 @@ Az oszlopfejlécen jobb gombbal kattintva, vagy a **Beállítások > Oszlopok** 
 | **Név** | a torrent neve | igen |
 | **#** | a helye a sorban; `*`, ha nincs | igen |
 | **Méret** | a letöltésre kiválasztott fájlok mérete | igen |
-| **Kész** | mennyi töltődött le, százalékban | igen |
+| **Kész** | mennyi töltődött le, százalékban, egy sávon, amelynek színe az állapotot mutatja: kék letöltés, kékeszöld seedelés, zöld kész (teljes, nem seedel), szürke leállítva vagy sorban állva a befejezés előtt, borostyán ellenőrzés vagy áthelyezés, piros hiba. *A seedelés és a kész 1.3.6 óta különbözik.* | igen |
 | **Állapot** | mit csinál a torrent (lásd alább) | igen |
 | **Seedek** | a csatlakozott seedek, és zárójelben a seedek az egész rajban, ha a tracker jelenti | igen |
 | **Peerek** | a csatlakozott peerek, és zárójelben a peerek a rajban | igen |
@@ -152,6 +152,8 @@ Balról jobbra:
 | **F: ... Ö: ...** | a feltöltési sebesség, és az ebben a munkamenetben feltöltött összes mennyiség |
 
 Amikor az **Alacsony ping megtartása** lent tartja a sebességeket, a sebességrészek hozzáadják az automatikus korlátot, például „L: 400 kB/s (auto 450 kB/s) Ö: 2,10 GB”.
+
+*Újdonság az 1.3.4-ben:* a letöltési vagy feltöltési részre kattintva (vagy jobb gombbal) megnyílik a globális korlátok menüje: **Korlátlan**, 10–5000 kB/s, a beállított bejelölve, és **Egyéni...**, amely a Beállítások > Sávszélesség oldalt nyitja meg. Amíg korlát van beállítva, a rész mutatja, például „L: 1.2 MB/s (korlát 500 kB/s) Ö: 3,40 GB”. Az ütemező Korlátozva óráiban az ütemező korlátját mutatja, és a menü szürke. A tálca menüjében ugyanezek a lehetőségek vannak a **Letöltési korlát** és **Feltöltési korlát** alatt, és a webes felület állapotsorában is.
 
 *Új az 1.1.58-ban:* amíg a **Csak ennek a hálózatnak a használata** nem talál megfelelő adaptert, a hálózati rész „Várakozás a hálózatra” szöveget mutat, és fölé víve megjelenik a címe, ahogy a trackerek látják. Az „A(z) ... port foglalt” szöveg a profilokkal együtt jelent meg az 1.1.45-ben.
 

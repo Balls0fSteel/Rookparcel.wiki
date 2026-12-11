@@ -97,6 +97,7 @@ Pour l'arrêter, tapez `q` et appuyez sur <kbd>Enter</kbd>, ou appuyez sur <kbd>
 | `--webui [ADDR:]PORT` | Sert l'interface Web et l'API compatible qBittorrent. Sans ADDR, il n'écoute que sur `127.0.0.1`. |
 | `--webui-user NAME` | Le nom de connexion. `admin` par défaut. |
 | `--webui-pass PASS` | Le mot de passe, conservé sous forme de hachage. Sans mot de passe (et aucun d'enregistré), un mot de passe temporaire est affiché au démarrage. |
+| `--webui-pass-file FILE` | La même chose, avec le mot de passe lu dans FILE (une ligne), pour que les autres utilisateurs de l'ordinateur ne le voient pas dans la liste des processus. *Nouveau en 1.3.9.* |
 | `--webui-save-root DIR` | Peut être donné plusieurs fois. L'interface Web ne peut alors enregistrer, déplacer et lire que dans ces dossiers et en dessous. Sans cette option, quiconque a l'identifiant peut utiliser n'importe quel dossier que le compte de nox peut atteindre. |
 | `--webui-https` | Sert en HTTPS avec un certificat autosigné fabriqué à la première utilisation. |
 | `--webui-remote-run-program` | Permet à une session de l'interface Web depuis un autre ordinateur de modifier [Exécuter un programme](Référence-des-préférences#exécuter-un-programme), toujours uniquement avec le mot de passe actuel. Sans elle, ces lignes ne se modifient que depuis un navigateur du même ordinateur. Pour les serveurs sans navigateur local, comme un conteneur ; elle n'est jamais enregistrée et doit donc figurer sur la ligne de commande à chaque démarrage. Un proxy inverse sur le serveur lui-même doit ajouter `X-Forwarded-For`, sinon chaque visiteur compte comme un navigateur du même ordinateur ([Exécuter un programme](Référence-des-préférences#exécuter-un-programme)). |
@@ -277,6 +278,8 @@ loginctl enable-linger "$USER"
 **Les profils** utilisent les unités modèles `rookparcel-nox@.service` : `systemctl enable --now rookparcel-nox@work` démarre le profil `work`. Elles n'ont pas d'interface Web par défaut, car deux ne peuvent pas partager un port ; donnez-en une à chacun dans `systemctl edit rookparcel-nox@work`.
 
 `systemctl reload rookparcel-nox` recharge le filtre IP. La sortie va dans le journal.
+
+**L'AppImage dans un service :** ne lancez pas l'AppImage elle-même depuis une unité. Elle exécute nox depuis un montage FUSE que systemd arrête au même moment que nox, et nox peut alors planter pendant l'enregistrement. Utilisez le programme simple de l'archive Linux, ou décompressez l'AppImage une fois avec `--appimage-extract` et lancez `squashfs-root/AppRun`. Le script [`contrib/rookery`](https://github.com/Balls0fSteel/Rookparcel/tree/main/contrib/rookery) du dépôt le fait pour vous et ajoute un menu pour un serveur joint par SSH : démarrer et arrêter, l'identifiant de l'interface Web, les journaux et les ports, et un service qui ne tourne que tant qu'un disque donné est monté.
 
 ## FreeBSD
 

@@ -39,6 +39,7 @@ La vista general de un torrent.
 | **Añadido el:**, **Completado el:** | fechas |
 | **Piezas:** | «1200 x 1.00 MB (tiene 800)»: el número de piezas, su tamaño y cuántas tiene |
 | **Hash:** | el info-hash del torrent |
+| **Comentario:** | el comentario escrito en el archivo `.torrent`, en una línea; no aparece si no tiene. *Nuevo en 1.3.6.* |
 | **Su dirección según los trackers:** | su dirección pública, para que pueda saber si su VPN está en uso. *Nuevo en 1.1.58.* |
 
 ## Trackers
@@ -124,6 +125,8 @@ Los archivos del torrent en sus carpetas, tal como los muestra la [ventana Añad
 Una fila de carpeta suma el **Tamaño** y lo **Hecho** de sus archivos; no tiene columnas de piezas.
 
 Arrastre el encabezado de una columna hacia un lado para moverla, en las ventanas y en la interfaz web. Rookparcel recuerda el orden (la interfaz web en cada navegador), también el de la columna **Piezas** mientras se muestran las barras de piezas. *Nuevo en 1.2.98.*
+
+Lo mismo vale para las pestañas **Trackers**, **Peers** y **Piezas**, y al **hacer clic derecho en el encabezado de una columna** de cualquiera de las cuatro tablas aparece la lista de sus columnas con una marca en cada una visible: un clic oculta una columna o la vuelve a mostrar (la primera columna se queda). Rookparcel recuerda las columnas ocultas y el orden de cada pestaña (la interfaz web en cada navegador); los interruptores de Puerto, Descarga del peer y Barras de piezas son las mismas columnas. Una pestaña ordenada por una columna que oculte vuelve a su propio orden. *Nuevo en 1.3.7, issue #24.*
 
 **Ver ▾**, a la izquierda de la franja sobre la pestaña Archivos, tiene las opciones de visualización de la pestaña: **Vista de árbol** y **Mostrar barras de piezas**. Sobre la pestaña Pares tiene **Resolver países**, **Mostrar columna Puerto** y **Mostrar velocidad de bajada del par**. Los menús contextuales también las conservan. *Nuevo en 1.2.103 en la ventana de Windows, y en 1.2.105 en la ventana GTK, la aplicación de macOS y la interfaz web; sustituye al botón Vista de árbol que estaba junto al cuadro de filtro.*
 
@@ -254,7 +257,7 @@ Seleccione varios torrents y abra Propiedades para cambiarlos juntos. Un campo c
 
 ## En la interfaz web
 
-- Las mismas siete pestañas. La pestaña General muestra además **Creado el:**, **Creado con:**, **Trackers:** y **Comentario:**.
+- Las mismas siete pestañas. La pestaña General muestra además **Creado el:**, **Creado con:** y **Trackers:**.
 - Haga clic en el encabezado de una columna de la tabla de una pestaña para ordenar por ella.
 - La pestaña Archivos también tiene el cuadro **Filtrar archivos**. Su menú contextual tiene las cuatro prioridades: **Prioridad alta**, **Prioridad normal**, **Prioridad baja** y **No descargar**. Abrir archivos y Reubicar no están disponibles desde un navegador.
 - **Propiedades** en el menú del torrent abre la misma ventana Propiedades del torrent.
