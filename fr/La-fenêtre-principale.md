@@ -23,7 +23,9 @@ Chaque élément, sauf les menus et la liste des torrents, peut être masqué de
 
 - **Fichier :** **Ajouter un torrent...**, **Ajouter un torrent depuis une URL...**, **Créer un nouveau torrent...**, **Importer depuis qBittorrent...**, **Importer depuis µTorrent...**, **Profils**, **Se connecter à distance...**, **Verrouiller Rookparcel** (<kbd>Ctrl</kbd>+<kbd>L</kbd> ; voir [Verrouiller Rookparcel](Verrouiller-Rookparcel)) et **Quitter**.
 - **Options :** **Préférences**, **Assistant de configuration**, **Téléchargeur RSS...**, les quatre éléments **Afficher** ci-dessus, **Colonnes** (voir [Colonnes](#colonnes)), **Arrêt automatique**, **Fermer dans la zone de notification** et **Réduire dans la zone de notification**.
-- **Aide :** **Site web de Rookparcel**, **Rechercher des mises à jour**, **Statistiques**, **Faire un don**, **À propos de Rookparcel** et **Mentions des tiers**. **Statistiques** (nouveau dans la 1.2.39) montre ce que Rookparcel a envoyé et reçu pendant toutes ses sessions et pendant celle-ci, le ratio de partage, les données jetées, les pairs connectés ainsi que la file du disque et le cache de lecture ; les totaux de tous les temps restent quand des torrents sont supprimés. **Faire un don** (nouveau dans la 1.2.34) montre une courte note et un bouton qui ouvre la page de dons du site dans votre navigateur.
+- **Aide :** **Site web de Rookparcel**, **Rechercher des mises à jour**, **Statistiques**, **Faire un don**, **À propos de Rookparcel** et **Mentions des tiers**. **Statistiques** (nouveau dans la 1.2.39) montre ce que Rookparcel a envoyé et reçu pendant toutes ses sessions et pendant celle-ci, le ratio de partage, les données jetées, les pairs connectés ainsi que la file du disque et le cache de lecture ; les totaux de tous les temps restent quand des torrents sont supprimés. **Faire un don** (nouveau dans la 1.2.34) permet d’ouvrir la page des dons du projet dans votre navigateur.
+
+*Nouveauté de la version 1.3.29, pas encore disponible dans une version publiée.* Choisissez directement **PayPal** ou **GitHub Sponsors** dans **Aide > Faire un don**. Dans l’interface Web, choisissez **Faire un don** dans la barre d’outils ou **Plus > Faire un don** sur un téléphone.
 
 *Fichier > Profils existe depuis la 1.1.48 et Options > Assistant de configuration depuis la 1.1.62.*
 
@@ -90,7 +92,7 @@ Faites un clic droit sur les en-têtes de colonnes, ou choisissez **Options > Co
 |---|---|---|
 | **Nom** | le nom du torrent | oui |
 | **#** | sa place dans la file ; `*` quand il n'en a pas | oui |
-| **Taille** | la taille des fichiers que vous avez choisi de télécharger | oui |
+| **Taille** | la taille totale de tous les fichiers du torrent | oui |
 | **Fait** | la part téléchargée, en pourcentage, sur une barre dont la couleur montre l'état : bleu en téléchargement, bleu-vert en partage, vert terminé (complet et sans partage), gris arrêté ou en file avant d'être complet, ambre en vérification ou en déplacement, rouge une erreur. *Partage et terminé distingués depuis 1.3.6.* | oui |
 | **État** | ce que fait le torrent (voir plus bas) | oui |
 | **Sources** | les sources connectées, et entre parenthèses les sources de tout l'essaim quand le tracker les indique | oui |
@@ -111,6 +113,9 @@ Faites un clic droit sur les en-têtes de colonnes, ou choisissez **Options > Co
 | **Gaspillé** | les données jetées (vérifications échouées, doublons) | non |
 | **Tags** | ses tags, séparés par des virgules (*nouveau dans la 1.2.63*) | non |
 | **Temps de partage** | combien de temps il a été partagé au total, redémarrages compris ; le premier clic met le plus long en premier (*nouveau dans la 1.3.3*) | non |
+| **Taille de la sélection** | la taille totale des fichiers que vous avez choisi de télécharger | non |
+
+*Nouveauté de la version 1.3.28, pas encore disponible dans une version publiée.* Les deux colonnes excluent les données de remplissage. **Restant** peut dépasser la **Taille de la sélection** si une pièce contient aussi des données d’un fichier ignoré. Sur un téléphone, choisissez **Plus > Trier par > Taille de la sélection** pour l’afficher sur chaque ligne.
 
 ### Tri
 

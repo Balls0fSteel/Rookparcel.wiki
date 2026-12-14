@@ -23,7 +23,9 @@ Jeder Teil außer den Menüs und der Torrent-Liste kann im Menü **Optionen** au
 
 - **Datei:** **Torrent hinzufügen...**, **Torrent von URL hinzufügen...**, **Neuen Torrent erstellen...**, **Aus qBittorrent importieren...**, **Aus µTorrent importieren...**, **Profile**, **Mit Fernsitzung verbinden...**, **Rookparcel sperren** (<kbd>Ctrl</kbd>+<kbd>L</kbd>; siehe [Rookparcel sperren](Rookparcel-sperren)) und **Beenden**.
 - **Optionen:** **Einstellungen**, **Einrichtungsassistent**, **RSS-Downloader...**, die vier oben genannten Einträge **Anzeigen**, **Spalten** (siehe [Spalten](#spalten)), **Automatisch herunterfahren**, **Beim Schließen in den Infobereich** und **Beim Minimieren in den Infobereich**.
-- **Hilfe:** **Rookparcel-Website**, **Nach Updates suchen**, **Statistik**, **Spenden**, **Über Rookparcel** und **Hinweise zu Drittanbietern**. **Statistik** (neu in 1.2.39) zeigt, was Rookparcel in allen seinen Sitzungen und in dieser hoch- und heruntergeladen hat, das Verhältnis, die verworfenen Daten, die verbundenen Peers sowie die Datenträger-Warteschlange und den Lese-Cache; die Gesamtsummen bleiben erhalten, wenn Torrents entfernt werden. **Spenden** (neu in 1.2.34) zeigt einen kurzen Hinweis und eine Schaltfläche, die die Spendenseite der Website in Ihrem Browser öffnet.
+- **Hilfe:** **Rookparcel-Website**, **Nach Updates suchen**, **Statistik**, **Spenden**, **Über Rookparcel** und **Hinweise zu Drittanbietern**. **Statistik** (neu in 1.2.39) zeigt, was Rookparcel in allen seinen Sitzungen und in dieser hoch- und heruntergeladen hat, das Verhältnis, die verworfenen Daten, die verbundenen Peers sowie die Datenträger-Warteschlange und den Lese-Cache; die Gesamtsummen bleiben erhalten, wenn Torrents entfernt werden. **Spenden** (neu in 1.2.34) bietet die Möglichkeit, die Spendenseite des Projekts im Browser zu öffnen.
+
+*Neu in 1.3.29, noch in keiner veröffentlichten Version enthalten.* Unter **Hilfe > Spenden** können Sie direkt **PayPal** oder **GitHub Sponsors** wählen. In der Weboberfläche wählen Sie **Spenden** in der Symbolleiste oder auf dem Smartphone **Mehr > Spenden**.
 
 *Datei > Profile ist neu in 1.1.48 und Optionen > Einrichtungsassistent in 1.1.62.*
 
@@ -90,7 +92,7 @@ Klicken Sie die Spaltenköpfe mit der rechten Maustaste an oder wählen Sie **Op
 |---|---|---|
 | **Name** | den Namen des Torrents | ja |
 | **#** | seinen Platz in der Warteschlange; `*`, wenn er keinen hat | ja |
-| **Größe** | die Größe der Dateien, die Sie herunterladen wollen | ja |
+| **Größe** | die Gesamtgröße aller Dateien im Torrent | ja |
 | **Fertig** | wie viel heruntergeladen ist, in Prozent, auf einem Balken, dessen Farbe den Zustand zeigt: blau lädt herunter, petrol seedet, grün fertig (vollständig, seedet nicht), grau gestoppt oder eingereiht vor dem Abschluss, bernsteinfarben prüft oder verschiebt, rot ein Fehler. *Seeden und Fertig getrennt seit 1.3.6.* | ja |
 | **Status** | was der Torrent gerade tut (siehe unten) | ja |
 | **Seeds** | verbundene Seeds und in Klammern die Seeds im ganzen Schwarm, wenn der Tracker sie meldet | ja |
@@ -111,6 +113,9 @@ Klicken Sie die Spaltenköpfe mit der rechten Maustaste an oder wählen Sie **Op
 | **Verworfen** | weggeworfene Daten (fehlgeschlagene Prüfungen, Duplikate) | nein |
 | **Tags** | seine Tags, durch Kommas getrennt (*neu in 1.2.63*) | nein |
 | **Seeding-Zeit** | wie lange er insgesamt geseedet hat, auch über Neustarts hinweg; der erste Klick sortiert die längste zuerst (*neu in 1.3.3*) | nein |
+| **Größe der Auswahl** | die Gesamtgröße der zum Herunterladen ausgewählten Dateien | nein |
+
+*Neu in 1.3.28, noch in keiner veröffentlichten Version enthalten.* Beide Größenangaben lassen Fülldaten aus. **Verbleibend** kann größer als die **Größe der Auswahl** sein, wenn ein Teilstück auch Daten einer übersprungenen Datei enthält. Auf dem Smartphone zeigt **Mehr > Sortieren nach > Größe der Auswahl** die Größe in jeder Zeile an.
 
 ### Sortieren
 

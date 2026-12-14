@@ -23,7 +23,9 @@ A menüsor és a torrentlista kivételével minden rész elrejthető a **Beáll�
 
 - **Fájl:** **Torrent hozzáadása...**, **Torrent hozzáadása URL-ről...**, **Új torrent létrehozása...**, **Importálás a qBittorrentből...**, **Importálás a µTorrentből...**, **Profilok**, **Csatlakozás távoli géphez...**, **Rookparcel zárolása** (<kbd>Ctrl</kbd>+<kbd>L</kbd>; lásd: [A Rookparcel zárolása](A-Rookparcel-zárolása)) és **Kilépés**.
 - **Beállítások:** **Tulajdonságok**, **Beállítási útmutató**, **RSS letöltő...**, a fenti négy **megjelenítés** elem, **Oszlopok** (lásd: [Oszlopok](#oszlopok)), **Automatikus leállítás**, **Bezáráskor a tálcára** és **Kis méretnél a tálcára**.
-- **Súgó:** **A Rookparcel webhelye**, **Frissítések keresése**, **Statisztika**, **Adományozás**, **A Rookparcel névjegye** és **Harmadik felek közleményei**. A **Statisztika** (új az 1.2.39-ben) megmutatja, mennyit töltött fel és le a Rookparcel az összes munkamenetében és ebben, a megosztási arányt, az eldobott adatokat, a csatlakozott peereket, valamint a lemezsort és az olvasási gyorsítótárat; az összesített számok a torrentek eltávolításakor megmaradnak. Az **Adományozás** (új az 1.2.34-ben) egy rövid megjegyzést és egy gombot mutat, amely a webhely adományozási oldalát nyitja meg a böngészőben.
+- **Súgó:** **A Rookparcel webhelye**, **Frissítések keresése**, **Statisztika**, **Adományozás**, **A Rookparcel névjegye** és **Harmadik felek közleményei**. A **Statisztika** (új az 1.2.39-ben) megmutatja, mennyit töltött fel és le a Rookparcel az összes munkamenetében és ebben, a megosztási arányt, az eldobott adatokat, a csatlakozott peereket, valamint a lemezsort és az olvasási gyorsítótárat; az összesített számok a torrentek eltávolításakor megmaradnak. Az **Adományozás** (új az 1.2.34-ben) menüpontból megnyithatja a projekt adományozási oldalát a böngészőben.
+
+*Új az 1.3.29-ben, egyelőre egyetlen kiadott verzióban sem érhető el.* A **Súgó > Adományozás** ablakban közvetlenül választhat a **PayPal** és a **GitHub Sponsors** között. A webes felületen az eszköztár **Adományozás** gombját, telefonon a **Továbbiak > Adományozás** menüpontot válassza.
 
 *A Fájl > Profilok az 1.1.48-ban jelent meg, a Beállítások > Beállítási útmutató az 1.1.62-ben.*
 
@@ -90,7 +92,7 @@ Az oszlopfejlécen jobb gombbal kattintva, vagy a **Beállítások > Oszlopok** 
 |---|---|---|
 | **Név** | a torrent neve | igen |
 | **#** | a helye a sorban; `*`, ha nincs | igen |
-| **Méret** | a letöltésre kiválasztott fájlok mérete | igen |
+| **Méret** | a torrent összes fájljának együttes mérete | igen |
 | **Kész** | mennyi töltődött le, százalékban, egy sávon, amelynek színe az állapotot mutatja: kék letöltés, kékeszöld seedelés, zöld kész (teljes, nem seedel), szürke leállítva vagy sorban állva a befejezés előtt, borostyán ellenőrzés vagy áthelyezés, piros hiba. *A seedelés és a kész 1.3.6 óta különbözik.* | igen |
 | **Állapot** | mit csinál a torrent (lásd alább) | igen |
 | **Seedek** | a csatlakozott seedek, és zárójelben a seedek az egész rajban, ha a tracker jelenti | igen |
@@ -111,6 +113,9 @@ Az oszlopfejlécen jobb gombbal kattintva, vagy a **Beállítások > Oszlopok** 
 | **Elvetett** | az eldobott adatok (sikertelen ellenőrzések, duplikátumok) | nem |
 | **Jelölők** | a jelölői, vesszővel elválasztva (*új az 1.2.63-ban*) | nem |
 | **Megosztási idő** | mennyi ideig osztotta meg összesen, újraindításokon át is; az első kattintás a leghosszabbat teszi előre (*új az 1.3.3-ben*) | nem |
+| **Kijelölt fájlok mérete** | a letöltésre kijelölt fájlok összmérete | nem |
+
+*Új az 1.3.28-ban, egyelőre egyetlen kiadott verzióban sem érhető el.* Mindkét oszlop figyelmen kívül hagyja a kitöltőadatokat. A **Hátralévő** értéke nagyobb is lehet a kijelölt fájlok méreténél, ha egy darab kihagyott fájlból is tartalmaz adatot. Telefonon a **Továbbiak > Rendezés > Kijelölt fájlok mérete** menüponttal jelenítheti meg az értéket minden sorban.
 
 ### Rendezés
 

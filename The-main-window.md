@@ -21,7 +21,9 @@ Each part except the menus and the torrent list can be hidden from the **Options
 
 - **File:** **Add Torrent...**, **Add Torrent from URL...**, **Create New Torrent...**, **Import from qBittorrent...**, **Import from µTorrent...**, **Profiles**, **Connect to Remote...**, **Lock Rookparcel** (<kbd>Ctrl</kbd>+<kbd>L</kbd>; see [Locking Rookparcel](Locking-Rookparcel)) and **Exit**.
 - **Options:** **Preferences**, **Setup Guide**, **RSS Downloader...**, the four **Show** items above, **Columns** (see [Columns](#columns)), **Auto Shutdown**, **Close to Tray** and **Minimize to Tray**.
-- **Help:** **Rookparcel Website**, **Check for Updates**, **Statistics**, **Donate**, **About Rookparcel** and **Third-Party Notices**. **Statistics** (new in 1.2.39) shows what Rookparcel uploaded and downloaded in all its sessions and in this one, the share ratio, the data thrown away, the connected peers and the disk queue and read cache; the all-time totals stay when torrents are removed. **Donate** (new in 1.2.34) shows a short note and a button that opens the website's donation page in your browser.
+- **Help:** **Rookparcel Website**, **Check for Updates**, **Statistics**, **Donate**, **About Rookparcel** and **Third-Party Notices**. **Statistics** (new in 1.2.39) shows what Rookparcel uploaded and downloaded in all its sessions and in this one, the share ratio, the data thrown away, the connected peers and the disk queue and read cache; the all-time totals stay when torrents are removed. **Donate** (new in 1.2.34) lets you open the project’s donation page in your browser.
+
+*New in 1.3.29, not in a published release yet.* Choose **PayPal** or **GitHub Sponsors** directly in **Help > Donate**. In the Web UI, choose **Donate** on the toolbar or **More > Donate** on a phone.
 
 *File > Profiles is new in 1.1.48 and Options > Setup Guide in 1.1.62.*
 
@@ -88,7 +90,7 @@ Right-click the column headers, or choose **Options > Columns** (in the macOS ap
 |---|---|---|
 | **Name** | the torrent's name | yes |
 | **#** | its place in the queue; `*` when it has none | yes |
-| **Size** | the size of the files you chose to download | yes |
+| **Size** | the total size of all files in the torrent | yes |
 | **Done** | how much is downloaded, in percent, on a bar whose colour shows the state: blue downloading, teal seeding, green finished (complete and not seeding), grey stopped or queued before it is complete, amber checking or moving, red an error. *Seeding and finished told apart in 1.3.6.* | yes |
 | **Status** | what the torrent is doing (see below) | yes |
 | **Seeds** | seeds connected, and in brackets the seeds in the whole swarm when the tracker reports it | yes |
@@ -109,6 +111,9 @@ Right-click the column headers, or choose **Options > Columns** (in the macOS ap
 | **Wasted** | data thrown away (failed checks, duplicates) | no |
 | **Tags** | its tags, separated by commas (*new in 1.2.63*) | no |
 | **Seeding Time** | how long it has seeded in all, kept across restarts; the first click sorts the longest first (*new in 1.3.3*) | no |
+| **Selected Size** | the total size of the files you chose to download | no |
+
+*New in 1.3.28, not in a published release yet.* Both size columns exclude padding. **Remaining** can be larger than **Selected Size** when a piece also contains data from a skipped file. On a phone, choose **More > Sort By > Selected Size** to see it in each row.
 
 ### Sorting
 
