@@ -6,16 +6,18 @@ Cette page liste les téléchargements pour chaque plateforme, explique comment 
 
 ## Où télécharger
 
-Chaque version se trouve sur la [page des versions](https://github.com/Balls0fSteel/Rookparcel/releases). La dernière version publiée est la 1.3.39. Chaque version a des notes avec les étapes du premier lancement pour chaque plateforme, et un fichier `SHA256SUMS` avec la somme de contrôle de chaque téléchargement.
+Chaque version se trouve sur la [page des versions](https://github.com/Balls0fSteel/Rookparcel/releases). La dernière version publiée est la 1.3.51. Chaque version a des notes avec les étapes du premier lancement pour chaque plateforme, et un fichier `SHA256SUMS` avec la somme de contrôle de chaque téléchargement.
 
 | Plateforme | Fichier | Contenu |
 |---|---|---|
 | Windows 10 / 11, x64, installeur | `rookparcel-<version>-windows-x64-setup.exe` | `rookparcel.exe` (la fenêtre) et `rookparcel-nox.exe` (le démon sans fenêtre), installés avec une entrée du menu Démarrer et un désinstalleur |
+| Windows 10 / 11, Microsoft Store | [Rookparcel dans le Microsoft Store](https://apps.microsoft.com/detail/9P2XGGT0T8D3) | la fenêtre seule (x64 ; Windows sur Arm la fait tourner aussi), installée et tenue à jour par Windows, sans avertissement SmartScreen ; elle partage ses réglages avec l'installeur |
 | Windows 10 / 11, x64, portable | `rookparcel-<version>-windows-x64.zip` | les deux mêmes programmes ; rien à installer |
 | Bureau Linux, x86_64 ou aarch64 | `Rookparcel-<version>-<arch>.AppImage` | la fenêtre GTK 4 avec ses bibliothèques incluses (demande glibc 2.35 ou plus récent : Ubuntu 22.04, Debian 12, Fedora 36 ou plus récent) |
 | Bureau Linux, Flatpak | `Rookparcel-<version>-<arch>.flatpak` | la fenêtre GTK 4 sur l'environnement d'exécution GNOME 51 de Flathub |
 | Linux, binaires simples | `rookparcel-<version>-linux-<arch>.tar.gz` | `rookparcel-gtk`, `rookparcel-nox`, l'entrée de bureau et les unités systemd ; ils utilisent le GTK 4 (4.12 ou plus récent) et l'OpenSSL 3 du système |
 | Serveur Linux, sans fenêtre | `rookparcel-nox-<version>-<arch>.AppImage` | `rookparcel-nox` avec OpenSSL inclus |
+| Serveur Linux, toute distribution | `rookparcel-nox-static-<version>-linux-<arch>.tar.gz` | `rookparcel-nox` en un seul exécutable statique qui n'a besoin de rien du système (à partir de la 1.3.43) |
 | macOS, Apple silicon ou Intel | `Rookparcel-<version>-macos.dmg` | `Rookparcel.app`, la fenêtre macOS native, une seule application pour les deux types de Mac (macOS 26 Tahoe ou plus récent) |
 | macOS, sans fenêtre | `rookparcel-nox-<version>-macos-<arch>.tar.gz` | `rookparcel-nox` pour Apple silicon (`arm64`, macOS 11 ou plus récent) et Intel (`x86_64`, macOS 10.14 ou plus récent) |
 
@@ -75,7 +77,7 @@ L'installeur accepte ces options, pour les scripts et les administrateurs :
 Par exemple, depuis une invite de commandes d'administrateur :
 
 ```
-rookparcel-1.3.39-windows-x64-setup.exe /S /ALLUSERS /ASSOCIATE=torrent,magnet
+rookparcel-1.3.51-windows-x64-setup.exe /S /ALLUSERS /ASSOCIATE=torrent,magnet
 ```
 
 ### Le zip
@@ -92,7 +94,7 @@ Pour ouvrir les fichiers `.torrent` et les liens `magnet:` avec la copie du zip,
 Le `SHA256SUMS` de chaque version donne le SHA-256 de chaque fichier. Dans PowerShell :
 
 ```
-Get-FileHash .\rookparcel-1.3.39-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\rookparcel-1.3.51-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Le hash doit correspondre à la ligne du fichier dans `SHA256SUMS`.
@@ -105,8 +107,8 @@ Le hash doit correspondre à la ligne du fichier dans `SHA256SUMS`.
 2. Rendez-le exécutable et lancez-le :
 
    ```bash
-   chmod +x Rookparcel-1.3.39-x86_64.AppImage
-   ./Rookparcel-1.3.39-x86_64.AppImage
+   chmod +x Rookparcel-1.3.51-x86_64.AppImage
+   ./Rookparcel-1.3.51-x86_64.AppImage
    ```
 
 3. Sans FUSE 2 sur le système, lancez-le avec `--appimage-extract-and-run` en plus.
@@ -119,7 +121,7 @@ Le paquet contient l'application ; l'environnement d'exécution vient de Flathu
 
 ```bash
 flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user Rookparcel-1.3.39-x86_64.flatpak
+flatpak install --user Rookparcel-1.3.51-x86_64.flatpak
 flatpak run io.github.balls0fsteel.Rookparcel
 ```
 

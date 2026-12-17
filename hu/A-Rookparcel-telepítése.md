@@ -6,16 +6,18 @@ Ez az oldal felsorolja az egyes platformok letöltéseit, megmutatja, hogyan tel
 
 ## Honnan tölthető le
 
-Minden kiadás megtalálható a [Kiadások oldalon](https://github.com/Balls0fSteel/Rookparcel/releases). A legújabb kiadott verzió az 1.3.39. Minden kiadáshoz tartoznak kiadási jegyzetek az első indítás lépéseivel platformonként, valamint egy `SHA256SUMS` fájl, amely minden letöltés ellenőrző összegét tartalmazza.
+Minden kiadás megtalálható a [Kiadások oldalon](https://github.com/Balls0fSteel/Rookparcel/releases). A legújabb kiadott verzió az 1.3.51. Minden kiadáshoz tartoznak kiadási jegyzetek az első indítás lépéseivel platformonként, valamint egy `SHA256SUMS` fájl, amely minden letöltés ellenőrző összegét tartalmazza.
 
 | Platform | Fájl | Mi van benne |
 |---|---|---|
 | Windows 10 / 11, x64, telepítő | `rookparcel-<version>-windows-x64-setup.exe` | a `rookparcel.exe` (az ablak) és a `rookparcel-nox.exe` (a fej nélküli démon), Start menü-bejegyzéssel és eltávolítóval telepítve |
+| Windows 10 / 11, Microsoft Store | [A Rookparcel a Microsoft Store-ban](https://apps.microsoft.com/detail/9P2XGGT0T8D3) | csak az ablak (x64; a Windows on Arm is futtatja), a Windows telepíti és frissíti, SmartScreen-figyelmeztetés nélkül; a beállításait megosztja a telepítővel |
 | Windows 10 / 11, x64, hordozható | `rookparcel-<version>-windows-x64.zip` | ugyanez a két program; nincs mit telepíteni |
 | Linux asztali gép, x86_64 vagy aarch64 | `Rookparcel-<version>-<arch>.AppImage` | a GTK 4-es ablak a könyvtáraival együtt (glibc 2.35 vagy újabb kell hozzá: Ubuntu 22.04, Debian 12, Fedora 36 vagy újabb) |
 | Linux asztali gép, Flatpak | `Rookparcel-<version>-<arch>.flatpak` | a GTK 4-es ablak a Flathubról származó GNOME 51 futtatókörnyezeten |
 | Linux, sima bináris fájlok | `rookparcel-<version>-linux-<arch>.tar.gz` | a `rookparcel-gtk`, a `rookparcel-nox`, az asztali bejegyzés és a systemd-egységek; a rendszer GTK 4-ét (4.12 vagy újabb) és OpenSSL 3-át használják |
 | Linux kiszolgáló, fej nélküli | `rookparcel-nox-<version>-<arch>.AppImage` | a `rookparcel-nox` beépített OpenSSL-lel |
+| Linux kiszolgáló, bármely disztribúció | `rookparcel-nox-static-<version>-linux-<arch>.tar.gz` | a `rookparcel-nox` egyetlen statikus futtatható fájlként, amely semmit sem igényel a rendszertől (az 1.3.43-tól) |
 | macOS, Apple silicon vagy Intel | `Rookparcel-<version>-macos.dmg` | a `Rookparcel.app`, a natív macOS-es ablak, egyetlen alkalmazás mindkét Mac-típusra (macOS 26 Tahoe vagy újabb) |
 | macOS, fej nélküli | `rookparcel-nox-<version>-macos-<arch>.tar.gz` | a `rookparcel-nox` Apple siliconhoz (`arm64`, macOS 11 vagy újabb) és Intelhez (`x86_64`, macOS 10.14 vagy újabb) |
 
@@ -75,7 +77,7 @@ A telepítő a következő kapcsolókat fogadja, szkriptekhez és rendszergazdá
 Például rendszergazdai parancssorból:
 
 ```
-rookparcel-1.3.39-windows-x64-setup.exe /S /ALLUSERS /ASSOCIATE=torrent,magnet
+rookparcel-1.3.51-windows-x64-setup.exe /S /ALLUSERS /ASSOCIATE=torrent,magnet
 ```
 
 ### A zip
@@ -92,7 +94,7 @@ Ha a zipből futó példánnyal szeretné megnyitni a `.torrent` fájlokat és a
 Minden kiadás `SHA256SUMS` fájlja felsorolja az összes fájl SHA-256 értékét. PowerShellben:
 
 ```
-Get-FileHash .\rookparcel-1.3.39-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\rookparcel-1.3.51-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Az ellenőrző összegnek meg kell egyeznie a fájl sorával a `SHA256SUMS` fájlban.
@@ -105,8 +107,8 @@ Az ellenőrző összegnek meg kell egyeznie a fájl sorával a `SHA256SUMS` fáj
 2. Tegye futtathatóvá, és indítsa el:
 
    ```bash
-   chmod +x Rookparcel-1.3.39-x86_64.AppImage
-   ./Rookparcel-1.3.39-x86_64.AppImage
+   chmod +x Rookparcel-1.3.51-x86_64.AppImage
+   ./Rookparcel-1.3.51-x86_64.AppImage
    ```
 
 3. Ha a rendszeren nincs FUSE 2, indítsa az `--appimage-extract-and-run` kapcsolóval kiegészítve.
@@ -119,7 +121,7 @@ A csomag az alkalmazást tartalmazza; a futtatókörnyezet a Flathubról jön. A
 
 ```bash
 flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user Rookparcel-1.3.39-x86_64.flatpak
+flatpak install --user Rookparcel-1.3.51-x86_64.flatpak
 flatpak run io.github.balls0fsteel.Rookparcel
 ```
 

@@ -15,7 +15,7 @@ Rookparcel existe sous la forme de quatre programmes :
 
 La plupart des pages décrivent la fenêtre Windows, puis indiquent ce qui diffère dans la fenêtre GTK et dans l'interface web. L'application macOS fonctionne comme la fenêtre GTK ; là où elle diffère, la page a une section macOS : [Installer Rookparcel](Installer-Rookparcel#macos), [Raccourcis clavier](Raccourcis-clavier#macos), [Zone de notification et démarrage](Zone-de-notification-et-démarrage#macos), [Référence des préférences](Référence-des-préférences#différences-sous-macos) et [Arrêt automatique](Arrêt-automatique). *L'application macOS native existe depuis la version 1.2.19 ; les versions précédentes proposent la fenêtre GTK pour Apple silicon sous macOS.*
 
-**Version :** le wiki suit le code actuel (1.3.39), qui est aussi la dernière version publiée : [1.3.39](https://github.com/Balls0fSteel/Rookparcel/releases/latest). Les pages indiquent dans quelle version une fonction récente est apparue.
+**Version :** le wiki suit le code actuel (1.3.51), qui est aussi la dernière version publiée : [1.3.51](https://github.com/Balls0fSteel/Rookparcel/releases/latest). Les pages indiquent dans quelle version une fonction récente est apparue.
 
 **Autres langues :** [English](Home) · [Français](Accueil) · [Español](Inicio) · [Deutsch](Startseite) · [Magyar](Kezdőlap). Les traductions suivent ce wiki anglais ; en cas de différence, la page anglaise fait foi.
 
@@ -41,6 +41,7 @@ La plupart des pages décrivent la fenêtre Windows, puis indiquent ce qui diff�
 ## Vitesse, réseau et disque
 
 - [Limites de vitesse et planificateur](Limites-de-vitesse-et-planificateur)
+- [Limite de transfert](Limite-de-transfert): arrêter tous les transferts à un plafond de données
 - [Garder un ping bas](Garder-un-ping-bas) (mode joueur)
 - [Connexion, ports et pare-feu](Connexion-ports-et-pare-feu), VPN et proxys
 - [Mise en file et partage](Mise-en-file-et-partage)
