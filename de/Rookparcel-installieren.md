@@ -6,12 +6,12 @@ Diese Seite listet die Downloads für jede Plattform auf, erklärt, wie Sie jede
 
 ## Wo Sie es herunterladen
 
-Jede Version steht auf der [Releases-Seite](https://github.com/Balls0fSteel/Rookparcel/releases). Die neueste veröffentlichte Version ist 1.3.51. Jede Version hat Hinweise mit den Schritten für den ersten Start je Plattform und eine Datei `SHA256SUMS` mit der Prüfsumme jedes Downloads.
+Jede Version steht auf der [Releases-Seite](https://github.com/Balls0fSteel/Rookparcel/releases). Die neueste veröffentlichte Version ist 1.3.60. Jede Version hat Hinweise mit den Schritten für den ersten Start je Plattform und eine Datei `SHA256SUMS` mit der Prüfsumme jedes Downloads.
 
 | Plattform | Datei | Was darin ist |
 |---|---|---|
 | Windows 10 / 11, x64, Installer | `rookparcel-<version>-windows-x64-setup.exe` | `rookparcel.exe` (das Fenster) und `rookparcel-nox.exe` (der Daemon ohne Fenster), installiert mit einem Startmenü-Eintrag und einem Deinstallationsprogramm |
-| Windows 10 / 11, Microsoft Store | [Rookparcel im Microsoft Store](https://apps.microsoft.com/detail/9P2XGGT0T8D3) | nur das Fenster (x64; Windows on Arm führt es ebenfalls aus), von Windows installiert und aktuell gehalten, ohne SmartScreen-Warnung; es teilt seine Einstellungen mit dem Installer |
+| Windows 10 / 11, Microsoft Store | [Rookparcel im Microsoft Store](https://apps.microsoft.com/detail/9P2XGGT0T8D3) | nur das Fenster (x64; Windows on Arm führt es ebenfalls aus), von Windows installiert und aktuell gehalten, ohne SmartScreen-Warnung; es führt seine eigenen Einstellungen und seine eigene Torrent-Liste, getrennt von denen des Installers (**Datei > Export/Import** überträgt sie: [Rookparcel sichern und umziehen](Rookparcel-sichern-und-umziehen)) |
 | Windows 10 / 11, x64, portabel | `rookparcel-<version>-windows-x64.zip` | dieselben beiden Programme; nichts zu installieren |
 | Linux-Desktop, x86_64 oder aarch64 | `Rookparcel-<version>-<arch>.AppImage` | das GTK-4-Fenster mit mitgelieferten Bibliotheken (benötigt glibc 2.35 oder neuer: Ubuntu 22.04, Debian 12, Fedora 36 oder später) |
 | Linux-Desktop, Flatpak | `Rookparcel-<version>-<arch>.flatpak` | das GTK-4-Fenster auf der GNOME-51-Runtime von Flathub |
@@ -77,7 +77,7 @@ Das Setup versteht diese Schalter, für Skripte und Administratoren:
 Zum Beispiel in einer Eingabeaufforderung als Administrator:
 
 ```
-rookparcel-1.3.51-windows-x64-setup.exe /S /ALLUSERS /ASSOCIATE=torrent,magnet
+rookparcel-1.3.60-windows-x64-setup.exe /S /ALLUSERS /ASSOCIATE=torrent,magnet
 ```
 
 ### Die ZIP-Datei
@@ -94,7 +94,7 @@ Um `.torrent`-Dateien und `magnet:`-Links mit der ZIP-Kopie zu öffnen, haken Si
 Die `SHA256SUMS` jeder Version listet den SHA-256 jeder Datei. In PowerShell:
 
 ```
-Get-FileHash .\rookparcel-1.3.51-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\rookparcel-1.3.60-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Der Hash sollte mit der Zeile der Datei in `SHA256SUMS` übereinstimmen.
@@ -107,8 +107,8 @@ Der Hash sollte mit der Zeile der Datei in `SHA256SUMS` übereinstimmen.
 2. Machen Sie es ausführbar und starten Sie es:
 
    ```bash
-   chmod +x Rookparcel-1.3.51-x86_64.AppImage
-   ./Rookparcel-1.3.51-x86_64.AppImage
+   chmod +x Rookparcel-1.3.60-x86_64.AppImage
+   ./Rookparcel-1.3.60-x86_64.AppImage
    ```
 
 3. Ist FUSE 2 nicht auf dem System, starten Sie es mit zusätzlichem `--appimage-extract-and-run`.
@@ -121,7 +121,7 @@ Das Bundle enthält die Anwendung; die Runtime kommt von Flathub. Fügen Sie Fla
 
 ```bash
 flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user Rookparcel-1.3.51-x86_64.flatpak
+flatpak install --user Rookparcel-1.3.60-x86_64.flatpak
 flatpak run io.github.balls0fsteel.Rookparcel
 ```
 

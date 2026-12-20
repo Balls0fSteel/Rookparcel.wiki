@@ -15,7 +15,7 @@ Rookparcel existe sous la forme de quatre programmes :
 
 La plupart des pages décrivent la fenêtre Windows, puis indiquent ce qui diffère dans la fenêtre GTK et dans l'interface web. L'application macOS fonctionne comme la fenêtre GTK ; là où elle diffère, la page a une section macOS : [Installer Rookparcel](Installer-Rookparcel#macos), [Raccourcis clavier](Raccourcis-clavier#macos), [Zone de notification et démarrage](Zone-de-notification-et-démarrage#macos), [Référence des préférences](Référence-des-préférences#différences-sous-macos) et [Arrêt automatique](Arrêt-automatique). *L'application macOS native existe depuis la version 1.2.19 ; les versions précédentes proposent la fenêtre GTK pour Apple silicon sous macOS.*
 
-**Version :** le wiki suit le code actuel (1.3.51), qui est aussi la dernière version publiée : [1.3.51](https://github.com/Balls0fSteel/Rookparcel/releases/latest). Les pages indiquent dans quelle version une fonction récente est apparue.
+**Version :** La dernière version publiée est la [1.3.60](https://github.com/Balls0fSteel/Rookparcel/releases/latest). Les pages indiquent dans quelle version une fonction récente est apparue.
 
 **Autres langues :** [English](Home) · [Français](Accueil) · [Español](Inicio) · [Deutsch](Startseite) · [Magyar](Kezdőlap). Les traductions suivent ce wiki anglais ; en cas de différence, la page anglaise fait foi.
 
@@ -24,6 +24,7 @@ La plupart des pages décrivent la fenêtre Windows, puis indiquent ce qui diff�
 - [Installer Rookparcel](Installer-Rookparcel)
 - [Premier démarrage et assistant de configuration](Premier-démarrage)
 - [Emplacement des fichiers de Rookparcel](Emplacement-des-fichiers-de-Rookparcel) (et mode portable)
+- [Sauvegarder et déplacer Rookparcel](Sauvegarder-et-déplacer-Rookparcel) : exporter et importer une sauvegarde, passer à un autre ordinateur ou un autre système
 - [Profils](Profils) : plusieurs Rookparcel indépendants côte à côte
 - [Mettre à jour Rookparcel](Mettre-à-jour-Rookparcel)
 

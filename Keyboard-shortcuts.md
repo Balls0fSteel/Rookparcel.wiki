@@ -34,6 +34,8 @@ Mouse shortcuts that go with them:
 
 In the Files tab's folder tree, <kbd>Right</kbd> or <kbd>+</kbd> opens the focused folder, and <kbd>Left</kbd> or <kbd>-</kbd> closes it; on a file or a closed folder, <kbd>Left</kbd> goes to the folder that holds it. In the torrent list and in the detail tabs, typing the first letters of a name selects the next row whose name starts with them, as in Explorer; pause for a second to start again. *The folder keys and the typing are new in 1.2.21.*
 
+In the Windows version, press Tab to reach **General**, then use the arrow keys to move between fields. Ctrl+C copies the focused value. Ctrl+Shift+C copies all nonempty fields with their labels.
+
 ## The search box and the Files tab filter
 
 | Keys | In the toolbar's search box | In the Files tab's filter box |
@@ -78,6 +80,12 @@ See [Preferences reference](Preferences-reference).
 
 Every menu can be reached with <kbd>Alt</kbd> and the underlined letter, as in other Windows programs: <kbd>Alt</kbd>+<kbd>F</kbd> for **File**, <kbd>Alt</kbd>+<kbd>O</kbd> for **Options**, <kbd>Alt</kbd>+<kbd>H</kbd> for **Help**, then the underlined letter of an item.
 
+Use <kbd>Alt</kbd>+<kbd>F</kbd>, then <kbd>E</kbd> for **Export/Import**. Press <kbd>E</kbd> to export a backup or <kbd>I</kbd> to import one.
+
+## Scheduler and screen readers
+
+In the desktop apps and Web UI, enable the scheduler under **Preferences > Scheduler**. Press <kbd>Tab</kbd> to reach the table. Use the arrow keys to select an hour, <kbd>Home</kbd> or <kbd>End</kbd> to reach the first or last hour of that day, and <kbd>Space</kbd> to cycle through modes. Screen readers can read the day, time and mode.
+
 ## GTK version (Linux, BSD)
 
 The GTK version has these shortcuts:
@@ -111,6 +119,8 @@ What differs from Windows:
 - The Add New Torrent window's keys are the same as on Windows.
 
 ## macOS
+
+In the Mac app, <kbd>Space</kbd> checks or unchecks the selected files and folders in **Add New Torrent**.
 
 The macOS app uses <kbd>⌘</kbd> (Command) where Windows uses <kbd>Ctrl</kbd>, and the Mac's own keys where they differ. The shortcuts are written beside the menu items in the menu bar.
 
@@ -171,7 +181,7 @@ Elsewhere in the Web UI:
 | <kbd>Ctrl</kbd>+<kbd>P</kbd> | Opens **Preferences** (not while the Add or Properties window is open) |
 | <kbd>Escape</kbd> in the filter box | Empties it and moves to the list |
 | <kbd>Enter</kbd> in the filter box | In the Add window: moves to the list |
-| <kbd>F1</kbd> in Preferences | Shows the focused setting's help |
+| <kbd>F1</kbd> in Preferences | Moves focus to the setting’s help so you can scroll. Press F1 again to return to the setting |
 | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> in Preferences | **OK** |
 | <kbd>Enter</kbd> in the Advanced page's value field | Sets the value |
 | <kbd>Escape</kbd> in Preferences | Closes it like **Cancel** |

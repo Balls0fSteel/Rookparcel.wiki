@@ -13,7 +13,7 @@ Rookparcel comes as four programs:
 
 Most pages describe the Windows window and then say what differs in the GTK window and the Web UI. The macOS app works like the GTK window; where it differs, the page has a macOS section: [Installing Rookparcel](Installing-Rookparcel#macos), [Keyboard shortcuts](Keyboard-shortcuts#macos), [Tray, notifications and startup](Tray-notifications-and-startup#macos), [Preferences reference](Preferences-reference#differences-on-macos) and [Auto Shutdown](Auto-shutdown). *The native macOS app is new in 1.2.19; releases before it have the GTK window for Apple silicon on macOS.*
 
-**Version:** the wiki follows the current code (1.3.51), which is also the newest published release: [1.3.51](https://github.com/Balls0fSteel/Rookparcel/releases/latest). Pages say in which version a newer feature arrived.
+**Version:** The latest published version is [1.3.60](https://github.com/Balls0fSteel/Rookparcel/releases/latest). Pages say in which version a newer feature arrived.
 
 **Other languages:** [Français](Accueil) · [Español](Inicio) · [Deutsch](Startseite) · [Magyar](Kezdőlap). The translations follow this English wiki; where they differ, the English page is right.
 
@@ -22,6 +22,7 @@ Most pages describe the Windows window and then say what differs in the GTK wind
 - [Installing Rookparcel](Installing-Rookparcel)
 - [First start and the Setup Guide](First-start-and-the-Setup-Guide)
 - [Where Rookparcel keeps its files](Where-Rookparcel-keeps-its-files) (and portable mode)
+- [Backing up and moving Rookparcel](Backing-up-and-moving-Rookparcel): export and import a backup, move to another computer or system
 - [Profiles](Profiles): several independent Rookparcels side by side
 - [Updating Rookparcel](Updating-Rookparcel)
 

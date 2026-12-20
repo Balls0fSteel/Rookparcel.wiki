@@ -36,6 +36,8 @@ Raccourcis à la souris qui vont avec :
 
 Dans l'arborescence des dossiers de l'onglet Fichiers, <kbd>Right</kbd> ou <kbd>+</kbd> ouvre le dossier qui a le focus, et <kbd>Left</kbd> ou <kbd>-</kbd> le ferme ; sur un fichier ou un dossier fermé, <kbd>Left</kbd> va au dossier qui le contient. Dans la liste des torrents et dans les onglets de détails, taper les premières lettres d'un nom sélectionne la ligne suivante dont le nom commence par elles, comme dans l'Explorateur ; faites une pause d'une seconde pour recommencer. *Les touches des dossiers et la saisie sont nouvelles dans la 1.2.21.*
 
+Dans la version pour Windows, appuyez sur Tab pour accéder à **Général**, puis passez d’un champ à l’autre avec les flèches. Ctrl+C copie la valeur du champ actif. Ctrl+Maj+C copie les champs non vides avec leurs libellés.
+
 ## Le champ de recherche et le filtre de l'onglet Fichiers
 
 | Touches | Dans le champ de recherche de la barre d'outils | Dans le champ de filtre de l'onglet Fichiers |
@@ -78,7 +80,13 @@ Voir [Référence des préférences](Référence-des-préférences).
 
 ## Touches des menus
 
-Chaque menu est accessible avec <kbd>Alt</kbd> et la lettre soulignée, comme dans les autres programmes Windows : <kbd>Alt</kbd>+<kbd>F</kbd> pour **Fichier**, <kbd>Alt</kbd>+<kbd>O</kbd> pour **Options**, <kbd>Alt</kbd>+<kbd>H</kbd> pour **Aide**, puis la lettre soulignée d'un élément.
+Chaque menu est accessible avec <kbd>Alt</kbd> et la lettre soulignée, comme dans les autres programmes Windows : <kbd>Alt</kbd>+<kbd>F</kbd> pour **Fichier**, <kbd>Alt</kbd>+<kbd>O</kbd> pour **Options**, <kbd>Alt</kbd>+<kbd>A</kbd> pour **Aide**, puis la lettre soulignée d'un élément.
+
+Dans la version 1.3.60, appuyez sur <kbd>Alt</kbd>+<kbd>F</kbd> puis sur <kbd>E</kbd> pour ouvrir **Exporter/Importer**. Appuyez sur <kbd>E</kbd> pour exporter une sauvegarde ou sur <kbd>P</kbd> pour en importer une.
+
+## Planificateur et lecteurs d’écran
+
+Dans l’application de bureau et dans l’interface web, activez le planificateur dans **Préférences > Planificateur**. Appuyez sur <kbd>Tab</kbd> pour atteindre le tableau. Choisissez une heure avec les flèches. <kbd>Début</kbd> et <kbd>Fin</kbd> passent à la première et à la dernière heure du jour. Appuyez sur <kbd>Espace</kbd> pour changer de mode. Les lecteurs d’écran peuvent lire le jour, l’heure et le mode.
 
 ## Version GTK (Linux, BSD)
 
@@ -113,6 +121,8 @@ Ce qui diffère de Windows :
 - Les touches de la fenêtre Ajouter un nouveau torrent sont les mêmes que sous Windows.
 
 ## macOS
+
+Dans la version pour Mac, <kbd>Espace</kbd> coche ou décoche les fichiers et dossiers sélectionnés dans **Ajouter un nouveau torrent**.
 
 L'application macOS utilise <kbd>⌘</kbd> (Commande) là où Windows utilise <kbd>Ctrl</kbd>, et les touches propres au Mac là où elles diffèrent. Les raccourcis sont écrits à côté des éléments de menu dans la barre des menus.
 
@@ -173,7 +183,7 @@ Ailleurs dans l'interface web :
 | <kbd>Ctrl</kbd>+<kbd>P</kbd> | Ouvre les **Préférences** (pas tant que la fenêtre Ajouter ou Propriétés est ouverte) |
 | <kbd>Escape</kbd> dans le champ de filtre | Le vide et va à la liste |
 | <kbd>Enter</kbd> dans le champ de filtre | Dans la fenêtre Ajouter : va à la liste |
-| <kbd>F1</kbd> dans Préférences | Affiche l'aide du réglage qui a le focus |
+| <kbd>F1</kbd> dans Préférences | Place le focus dans l’aide du réglage pour la faire défiler. Appuyez à nouveau sur F1 pour revenir au réglage |
 | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> dans Préférences | **OK** |
 | <kbd>Enter</kbd> dans le champ de valeur de la page Avancé | Définit la valeur |
 | <kbd>Escape</kbd> dans Préférences | Les ferme comme **Annuler** |
